@@ -37,6 +37,7 @@ Nada se publica hasta que cambies `"status": "draft"` a `"approved"` en `calenda
 
 ## Notas técnicas
 
+- Tipos en `calendar.json`: `image`, `carousel` y `story` (historia 1080×1920, un archivo, sin texto: la API no permite stickers, encuestas ni enlaces; esos se ponen a mano). Las historias sirven también para estados de WhatsApp, que se suben a mano.
 - Solo JPEG, hasta 8 MB por imagen; carruseles de 2 a 10 imágenes; texto de hasta 2,200 caracteres y 30 hashtags. El publicador lo valida antes de llamar a Meta.
 - El token viaja en el encabezado `Authorization`, no en la URL, para que no aparezca en registros.
 - Si Meta falla justo al publicar, el publicador guarda el contenedor en `state.json` y el siguiente intento lo reutiliza en vez de volver a subir las imágenes. Un mismo contenedor no puede publicarse dos veces, así que no hay duplicados.

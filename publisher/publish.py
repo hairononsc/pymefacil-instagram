@@ -78,10 +78,10 @@ def validate(post: dict) -> list[str]:
     kind = post.get("type")
     media = post.get("media") or []
     caption = post.get("caption", "")
-    if kind not in ("image", "carousel"):
-        errs.append(f"{pid}: type debe ser 'image' o 'carousel'")
-    if kind == "image" and len(media) != 1:
-        errs.append(f"{pid}: una imagen necesita exactamente 1 archivo en media")
+    if kind not in ("image", "carousel", "story"):
+        errs.append(f"{pid}: type debe ser 'image', 'carousel' o 'story'")
+    if kind in ("image", "story") and len(media) != 1:
+        errs.append(f"{pid}: {'una historia' if kind == 'story' else 'una imagen'} necesita exactamente 1 archivo en media")
     if kind == "carousel" and not (CAROUSEL_MIN <= len(media) <= CAROUSEL_MAX):
         errs.append(f"{pid}: un carrusel necesita entre {CAROUSEL_MIN} y {CAROUSEL_MAX} imágenes")
     if len(caption) > CAPTION_MAX:
@@ -200,7 +200,9 @@ class Graph:
 
 def build_container(g: Graph, post: dict) -> str:
     alt = post.get("alt_text")
-    if post["type"] == "image":
+    if post["type"] == "story":  # las historias no llevan texto ni alt_text en la API; stickers y enlaces se ponen a mano
+        cid = g.container(image_url=media_url(post["media"][0]), media_type="STORIES")
+    elif post["type"] == "image":
         params = {"image_url": media_url(post["media"][0]), "caption": post["caption"]}
         if isinstance(alt, str) and alt:
             params["alt_text"] = alt

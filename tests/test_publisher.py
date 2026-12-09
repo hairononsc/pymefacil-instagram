@@ -47,5 +47,13 @@ n_before = sum(1 for m, e, _ in fake_graph.LOG if m == "POST" and e == "media")
 r = run("--post", "2026-11-21-facturas-vencidas", "--force")
 n_after = sum(1 for m, e, _ in fake_graph.LOG if m == "POST" and e == "media")
 check(r.returncode == 0 and n_after == n_before, "reintento reutiliza el contenedor (no vuelve a subir la imagen)")
+# historia: un solo contenedor con media_type=STORIES y sin texto
+cal["posts"].append({"id": "prueba-historia", "status": "approved", "type": "story",
+    "publish_at": (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(), "media": cal["posts"][2]["media"]})
+(tmp / "cal.json").write_text(json.dumps(cal)); fake_graph.LOG.clear()
+r = run("--post", "prueba-historia", "--force")
+media_posts = [b for m, e, b in fake_graph.LOG if m == "POST" and e == "media"]
+check(r.returncode == 0 and len(media_posts) == 1 and media_posts[0].get("media_type") == "STORIES" and "caption" not in media_posts[0],
+      "historia = 1 contenedor STORIES sin texto")
 env["IG_ACCESS_TOKEN"] = "MAL"; r = run("--verify"); check("token venció" in r.stderr or r.returncode != 0, "token malo da error claro")
 print("\nTodo bien.")
