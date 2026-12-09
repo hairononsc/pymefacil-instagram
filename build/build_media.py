@@ -282,6 +282,217 @@ SLIDES["carrusel-tu-pyme-06"] = page(f"""{top(6, T)}<div class='main' style='top
   <div class='cta'>Link en la bio</div></div>{dots(6, T)}""")
 
 
+# ================= Serie: Tips para tu pyme (basada en libros de finanzas) =================
+# Fuentes: Gitman, Principios de administración financiera (12a ed.); Block, Hirt y Danielsen,
+# Fundamentos de administración financiera (14a ed.); Van Horne y Wachowicz, Fundamentos de
+# administración financiera (13a ed.). Todos los montos son de ejemplo.
+
+TIP = "<span class='eyebrow'>TIPS PARA TU PYME</span>"
+
+
+def at(top_px, inner):
+    return f"<div style='position:absolute;left:72px;right:72px;top:{top_px}px'>{inner}</div>"
+
+
+def money_rows(rows):
+    """rows: lista de (etiqueta, subtítulo, monto, color). Tarjeta simple de montos alineados."""
+    html = "".join(
+        f"<div class='row'><div><div class='t'>{t}</div>{f'<div class=s>{s}</div>' if s else ''}</div>"
+        f"<div class='r' style='color:{c}'>{m}</div></div>" for t, s, m, c in rows)
+    return f"<div class='card' style='padding:20px 48px'>{html}</div>"
+
+
+def total_line(label, amount, color="#0f172a"):
+    return (f"<div style='display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;padding:0 8px'>"
+            f"<div class='label' style='font-size:34px;color:#0f172a;font-weight:700'>{label}</div>"
+            f"<div style='font-size:60px;font-weight:800;letter-spacing:-1.5px;color:{color};font-variant-numeric:tabular-nums'>{amount}</div></div>")
+
+
+INK, GREEN, RED, AMBER, BLUE = "#0f172a", "#15803d", "#b91c1c", "#92400e", "#2563eb"
+
+# ---------- Carrusel: Vender no es lo mismo que tener dinero (5) ----------
+T = 5
+SLIDES["carrusel-vender-no-es-dinero-01"] = page(f"""{top(1, T)}<div class='main' style='top:260px'>
+  {TIP}<h1>Vender no es lo mismo que <em>tener dinero.</em></h1>
+  <p class='sub'>Por qué un negocio que vende bien se puede quedar sin efectivo. Desliza.</p></div>{dots(1, T)}""")
+
+SLIDES["carrusel-vender-no-es-dinero-02"] = page(f"""{top(2, T)}<div class='main'>
+  <h1>La venta se anota hoy. <em>El dinero llega cuando te pagan.</em></h1></div>
+  {at(700, money_rows([
+      ('Vendido este mes', '', 'RD$ 250,000', INK),
+      ('Ya cobrado', 'Contado, tarjeta y transferencias', 'RD$ 160,000', GREEN),
+      ('Fiado por cobrar', 'Dinero que todavía está en la calle', 'RD$ 90,000', RED)]))}{EXAMPLE}{dots(2, T)}""")
+
+SLIDES["carrusel-vender-no-es-dinero-03"] = page(f"""{top(3, T)}<div class='main'>
+  <h1>Y las cuentas <em>no esperan.</em></h1>
+  <p class='sub'>El alquiler, la nómina y el suplidor se pagan en su fecha, hayas cobrado o no.</p></div>
+  {at(640, rows_card([
+      ('calendar', 'blue', 'Alquiler', 'Día 1', 'RD$ 25,000', ''),
+      ('user', 'blue', 'Nómina', 'Días 15 y 30', 'RD$ 56,000', ''),
+      ('truck', 'blue', 'Suplidor', 'Vence el día 20', 'RD$ 70,000', '')]))}{EXAMPLE}{dots(3, T)}""")
+
+SLIDES["carrusel-vender-no-es-dinero-04"] = page(f"""{top(4, T)}<div class='main'>
+  <h1>Haz tu <em>presupuesto de caja</em> cada mes.</h1>
+  <p class='sub'>Lo que va a entrar, lo que va a salir y cuánto te queda. Así ves el hueco antes de caer en él.</p></div>
+  {at(720, money_rows([
+      ('Va a entrar', 'Ventas de contado + fiado que vas a cobrar', '+ RD$ 210,000', GREEN),
+      ('Va a salir', 'Alquiler, nómina, suplidores, luz…', '− RD$ 175,000', RED)]) + total_line('Te queda', 'RD$ 35,000', GREEN))}
+  {EXAMPLE}{dots(4, T)}""")
+
+SLIDES["carrusel-vender-no-es-dinero-05"] = page(f"""{top(5, T)}<div class='main' style='top:300px'>
+  <h1>Mira tu dinero <em>de verdad.</em></h1>
+  <p class='sub'>En PymeFácil ves lo que vendiste, lo que ya cobraste y lo que te deben, en un solo lugar. Y ten un colchón de 1 a 3 meses de gastos fijos.</p>
+  <div class='cta'>Link en la bio</div></div>{dots(5, T)}""")
+
+# ---------- Carrusel: Punto de equilibrio (6) ----------
+T = 6
+
+
+def paso(n, total=3):
+    return f"<span class='eyebrow'>PASO {n} DE {total}</span>"
+
+
+SLIDES["carrusel-punto-equilibrio-01"] = page(f"""{top(1, T)}<div class='main' style='top:260px'>
+  {TIP}<h1>¿Cuánto tienes que vender <em>para no perder?</em></h1>
+  <p class='sub'>Se llama punto de equilibrio y se saca en 3 pasos. Ejemplo: un salón de belleza.</p></div>{dots(1, T)}""")
+
+SLIDES["carrusel-punto-equilibrio-02"] = page(f"""{top(2, T)}<div class='main'>
+  {paso(1)}<h1>Suma tus <em>gastos fijos</em> del mes.</h1>
+  <p class='sub'>Los que pagas vendas o no vendas.</p></div>
+  {at(680, money_rows([
+      ('Alquiler', '', 'RD$ 25,000', INK),
+      ('Sueldos fijos', '', 'RD$ 28,000', INK),
+      ('Luz, agua e internet', '', 'RD$ 7,000', INK)]) + total_line('Gastos fijos', 'RD$ 60,000'))}{EXAMPLE}{dots(2, T)}""")
+
+SLIDES["carrusel-punto-equilibrio-03"] = page(f"""{top(3, T)}<div class='main'>
+  {paso(2)}<h1>Calcula lo que te <em>deja cada venta.</em></h1>
+  <p class='sub'>Precio menos lo que gastas en esa venta: productos, materiales, comisión.</p></div>
+  {at(720, money_rows([
+      ('Precio del servicio', '', 'RD$ 700', INK),
+      ('Productos y comisión', '', '− RD$ 300', RED)]) + total_line('Te deja', 'RD$ 400', GREEN))}{EXAMPLE}{dots(3, T)}""")
+
+SLIDES["carrusel-punto-equilibrio-04"] = page(f"""{top(4, T)}<div class='main'>
+  {paso(3)}<h1><em>Divide</em> uno entre el otro.</h1></div>
+  {at(560, f'''<div class='card' style='text-align:center;padding:64px 48px'>
+    <div class='label'>RD$ 60,000 ÷ RD$ 400</div>
+    <div class='amount' style='font-size:150px;color:{BLUE}'>150</div>
+    <div style='font-size:44px;font-weight:700'>servicios al mes</div>
+    <div class='label' style='margin-top:18px;font-size:34px'>unos 6 por día, solo para no perder</div></div>''')}
+  {EXAMPLE}{dots(4, T)}""")
+
+SLIDES["carrusel-punto-equilibrio-05"] = page(f"""{top(5, T)}<div class='main'>
+  <h1>Desde el servicio 151, <em>empiezas a ganar.</em></h1>
+  <p class='sub'>¿Quieres llegar antes? Tienes tres palancas:</p></div>
+  {at(700, rows_card([
+      ('calendar', 'blue', 'Baja tus gastos fijos', 'Revisa lo que pagas cada mes', '', ''),
+      ('tag', 'blue', 'Ajusta el precio', 'Aunque sea un poco', '', ''),
+      ('box', 'amber', 'Baja el costo de cada venta', 'Compra mejor tus productos', '', '')]))}{dots(5, T)}""")
+
+SLIDES["carrusel-punto-equilibrio-06"] = page(f"""{top(6, T)}<div class='main' style='top:330px'>
+  <h1>Tus números, <em>sin calculadora.</em></h1>
+  <p class='sub'>En PymeFácil anotas tus gastos y ves cuánto te deja cada venta. ¿Ya sabes cuál es tu punto de equilibrio?</p>
+  <div class='cta'>Link en la bio</div></div>{dots(6, T)}""")
+
+# ---------- Carrusel: Las 5 C antes de fiar (4) ----------
+T = 4
+SLIDES["carrusel-cinco-c-01"] = page(f"""{top(1, T)}<div class='main' style='top:260px'>
+  {TIP}<h1>Antes de fiar, <em>revisa las 5 C.</em></h1>
+  <p class='sub'>Lo que miran los bancos para dar crédito, en versión de tu negocio. Desliza.</p></div>{dots(1, T)}""")
+
+
+def c_row(letter, title, question):
+    return (f"<div class='row' style='padding:24px 0'><div class='ico blue' style='font-size:44px;font-weight:800;color:{BLUE}'>{letter}</div>"
+            f"<div><div class='t'>{title}</div><div class='s'>{question}</div></div></div>")
+
+
+SLIDES["carrusel-cinco-c-02"] = page(f"""{top(2, T)}<div class='main'>
+  <h1>Las <em>5 C</em> del crédito</h1></div>
+  {at(400, "<div class='card' style='padding:16px 48px'>" + c_row('C', 'Carácter', '¿Te ha pagado antes a tiempo?')
+      + c_row('C', 'Capacidad', '¿Le entra dinero suficiente para pagarte?')
+      + c_row('C', 'Capital', '¿Debe más de lo que tiene?')
+      + c_row('C', 'Colateral', '¿Hay algo que respalde la deuda?')
+      + c_row('C', 'Condiciones', '¿Cómo le va ahora en su trabajo o negocio?') + "</div>")}{dots(2, T)}""")
+
+SLIDES["carrusel-cinco-c-03"] = page(f"""{top(3, T)}<div class='main'>
+  <h1>Y ponle <em>reglas</em> al fiao.</h1></div>
+  {at(520, rows_card([
+      ('tag', 'blue', 'Un límite por cliente', 'Hasta cuánto le fías', '', ''),
+      ('calendar', 'blue', 'Un plazo claro', '15 o 30 días, dicho desde el principio', '', ''),
+      ('user', 'blue', 'Empieza con poco', 'Sube el límite a quien cumple', '', ''),
+      ('alert', 'red', 'Cobra temprano', 'Mientras más vieja la deuda, más difícil', '', '')]))}{dots(3, T)}""")
+
+SLIDES["carrusel-cinco-c-04"] = page(f"""{top(4, T)}<div class='main' style='top:330px'>
+  <h1>Sabe quién te debe <em>y desde cuándo.</em></h1>
+  <p class='sub'>En PymeFácil ves las facturas vencidas de cada cliente y le mandas su estado de cuenta.</p>
+  <div class='cta'>Link en la bio</div></div>{dots(4, T)}""")
+
+# ---------- Post: Cuándo volver a pedir (punto de reorden) ----------
+SLIDES["post-cuando-pedir"] = page(f"""{top()}<div class='main'>
+  {TIP}<h1>¿Cuándo <em>volver a pedir?</em></h1>
+  <p class='sub'>No esperes a que se acabe. Saca tu punto de pedido:</p></div>
+  {at(640, money_rows([
+      ('Vendes al día', 'Fardos de agua', '10', INK),
+      ('El suplidor tarda', 'En entregarte', '× 3 días', INK),
+      ('Colchón por si se atrasa', 'Inventario de seguridad', '+ 10', AMBER)]) + total_line('Pide cuando te queden', '40 fardos', BLUE))}
+  {EXAMPLE}""")
+
+# ---------- Carrusel: Descuento del suplidor (4) ----------
+T = 4
+SLIDES["carrusel-descuento-suplidor-01"] = page(f"""{top(1, T)}<div class='main' style='top:260px'>
+  {TIP}<h1>El descuento del suplidor que vale <em>casi 37 % al año.</em></h1>
+  <p class='sub'>Qué significa "2/10, neto 30" y por qué te conviene. Desliza.</p></div>{dots(1, T)}""")
+
+SLIDES["carrusel-descuento-suplidor-02"] = page(f"""{top(2, T)}<div class='main'>
+  <h1>"2/10, neto 30" <em>quiere decir:</em></h1>
+  <p class='sub'>2 % de descuento si pagas en 10 días. Si no, pagas completo a los 30. En una factura de RD$&nbsp;10,000:</p></div>
+  {at(760, money_rows([
+      ('Pagas el día 10', 'Con el descuento', 'RD$ 9,800', GREEN),
+      ('Pagas el día 30', 'Sin descuento', 'RD$ 10,000', RED)]))}{EXAMPLE}{dots(2, T)}""")
+
+SLIDES["carrusel-descuento-suplidor-03"] = page(f"""{top(3, T)}<div class='main'>
+  <h1>Esos RD$ 200 de más <em>son un interés.</em></h1>
+  <p class='sub'>Pagas 2 % por quedarte el dinero 20 días más. Un año tiene más de 18 tramos de 20 días: es como un préstamo de casi 37 % al año.</p></div>
+  {at(860, "<div class='card'><div class='t' style='font-size:40px;font-weight:700'>Si consigues dinero más barato que eso, toma el descuento.</div></div>")}{dots(3, T)}""")
+
+SLIDES["carrusel-descuento-suplidor-04"] = page(f"""{top(4, T)}<div class='main' style='top:330px'>
+  <h1>Paga a tiempo: <em>ni antes, ni tarde.</em></h1>
+  <p class='sub'>Sin descuento, paga el último día del plazo. En PymeFácil ves cuánto le debes a cada suplidor y cuándo vence.</p>
+  <div class='cta'>Link en la bio</div></div>{dots(4, T)}""")
+
+# ---------- Carrusel: El 5 % mensual (5) ----------
+T = 5
+SLIDES["carrusel-cinco-mensual-01"] = page(f"""{top(1, T)}<div class='main' style='top:260px'>
+  {TIP}<h1>El "5 % mensual" <em>no es poquito.</em></h1>
+  <p class='sub'>Cuánto te cuesta de verdad un préstamo. Desliza.</p></div>{dots(1, T)}""")
+
+SLIDES["carrusel-cinco-mensual-02"] = page(f"""{top(2, T)}<div class='main'>
+  <h1>5 % al mes es <em>60 % al año.</em></h1>
+  <p class='sub'>Con un préstamo de RD$ 50,000:</p></div>
+  {at(620, money_rows([
+      ('Interés de cada mes', '5 % de RD$ 50,000', 'RD$ 2,500', INK),
+      ('Meses', '', '× 12', INK)]) + total_line('Pagas de interés en un año', 'RD$ 30,000', RED))}{EXAMPLE}{dots(2, T)}""")
+
+SLIDES["carrusel-cinco-mensual-03"] = page(f"""{top(3, T)}<div class='main'>
+  <h1>Si se te acumula, <em>sale en casi 80 %.</em></h1>
+  <p class='sub'>Cuando no pagas el interés, se suma a la deuda y el mes siguiente pagas interés sobre interés.</p></div>
+  {at(720, money_rows([
+      ('Te prestaron', '', 'RD$ 50,000', INK),
+      ('Debes a los 12 meses', 'Sin abonar nada, al 5 % mensual', 'RD$ 89,793', RED)]))}{EXAMPLE}{dots(3, T)}""")
+
+SLIDES["carrusel-cinco-mensual-04"] = page(f"""{top(4, T)}<div class='main'>
+  <h1>Antes de firmar, <em>pregunta:</em></h1></div>
+  {at(480, rows_card([
+      ('tag', 'blue', '¿Cuál es la tasa al año?', 'No te quedes solo con la cuota', '', ''),
+      ('alert', 'red', '¿Qué cargos tiene?', 'Comisiones, seguros, gastos de cierre', '', ''),
+      ('cash', 'green', '¿Cuánto pago en total?', 'Suma todas las cuotas', '', ''),
+      ('box', 'amber', '¿Me deja más de lo que cuesta?', 'Si no produce, no conviene', '', '')]))}{dots(4, T)}""")
+
+SLIDES["carrusel-cinco-mensual-05"] = page(f"""{top(5, T)}<div class='main' style='top:330px'>
+  <h1>Guárdalo para cuando <em>te ofrezcan un préstamo.</em></h1>
+  <p class='sub'>Y compártelo con ese amigo que está por coger uno.</p>
+  <div class='cta'>Link en la bio</div></div>{dots(5, T)}""")
+
+
 def cover(label):
     svg = f"<svg width='230' height='230' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>{COVER_ICONS[label]}</svg>"
     return page(f"<div class='cover'><div class='circle'>{svg}</div><p>{label}</p></div>", 1080, 1920)
