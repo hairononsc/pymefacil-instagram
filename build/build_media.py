@@ -493,6 +493,52 @@ SLIDES["carrusel-cinco-mensual-05"] = page(f"""{top(5, T)}<div class='main' styl
   <div class='cta'>Link en la bio</div></div>{dots(5, T)}""")
 
 
+# ---------- Historias 1080x1920 (también sirven para estados de WhatsApp) ----------
+# Zona segura: Instagram tapa ~250 px arriba y abajo con su interfaz, por eso la marca y el pie van más adentro.
+def story(name, eyebrow, title, sub, card, example=True, card_top=1000):
+    body = f"""<div class='top' style='top:250px'><div class='brand'>PymeFácil</div></div>
+  <div class='main' style='top:400px'><span class='eyebrow'>{eyebrow}</span><h1 style='font-size:100px'>{title}</h1>
+  <p class='sub'>{sub}</p></div>
+  {at(card_top, card)}
+  <div style='position:absolute;left:72px;right:72px;bottom:290px;display:flex;justify-content:space-between;align-items:center'>
+   <span style='font-size:30px;font-weight:700;color:#1d4ed8'>Sigue a PymeFácil para más tips</span>
+   <span style='font-size:24px;color:#475569;font-weight:500'>{'Datos de ejemplo' if example else ''}</span></div>"""
+    SLIDES[f"historia-{name}"] = (page(body, 1080, 1920), 1920)
+
+
+story("vender-no-es-dinero", "TIPS PARA TU PYME", "Vender no es lo mismo que <em>tener dinero.</em>",
+      "La venta se anota hoy; el dinero llega cuando te pagan.",
+      money_rows([('Vendido este mes', '', 'RD$ 250,000', INK),
+                  ('Ya cobrado', '', 'RD$ 160,000', GREEN),
+                  ('Fiado por cobrar', '', 'RD$ 90,000', RED)]))
+story("punto-equilibrio", "TIPS PARA TU PYME", "¿Cuánto vender <em>para no perder?</em>",
+      "Gastos fijos ÷ lo que te deja cada venta.",
+      f"""<div class='card' style='text-align:center;padding:64px 48px'>
+    <div class='label'>RD$ 60,000 ÷ RD$ 400</div>
+    <div class='amount' style='font-size:150px;color:{BLUE}'>150</div>
+    <div style='font-size:44px;font-weight:700'>servicios al mes</div></div>""")
+story("cinco-c", "TIPS PARA TU PYME", "Antes de fiar, <em>revisa las 5 C.</em>",
+      "Lo que miran los bancos, en versión de tu negocio.",
+      "<div class='card' style='padding:16px 48px'>" + c_row('C', 'Carácter', '¿Te ha pagado antes a tiempo?')
+      + c_row('C', 'Capacidad', '¿Le entra dinero para pagarte?')
+      + c_row('C', 'Capital', '¿Debe más de lo que tiene?')
+      + c_row('C', 'Colateral', '¿Hay algo que respalde la deuda?')
+      + c_row('C', 'Condiciones', '¿Cómo le va ahora?') + "</div>", example=False, card_top=860)
+story("cuando-pedir", "TIPS PARA TU PYME", "¿Cuándo <em>volver a pedir?</em>",
+      "Venta diaria × días que tarda el suplidor + un colchón.",
+      money_rows([('Vendes al día', '', '10', INK), ('El suplidor tarda', '', '× 3 días', INK),
+                  ('Colchón', '', '+ 10', AMBER)]) + total_line('Pide al llegar a', '40', BLUE))
+story("descuento-suplidor", "TIPS PARA TU PYME", "\"2/10, neto 30\" vale <em>casi 37 % al año.</em>",
+      "No tomar ese descuento es como pagar un préstamo caro.",
+      money_rows([('Pagas el día 10', 'Con el descuento', 'RD$ 9,800', GREEN),
+                  ('Pagas el día 30', 'Sin descuento', 'RD$ 10,000', RED)]))
+story("cinco-mensual", "TIPS PARA TU PYME", "5 % al mes es <em>60 % al año.</em>",
+      "Y si el interés se acumula, casi 80 %.",
+      money_rows([('Te prestaron', '', 'RD$ 50,000', INK),
+                  ('Interés en 12 meses', 'Pagando el interés cada mes', 'RD$ 30,000', RED),
+                  ('Debes a los 12 meses', 'Si no abonas nada', 'RD$ 89,793', RED)]))
+
+
 def cover(label):
     svg = f"<svg width='230' height='230' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>{COVER_ICONS[label]}</svg>"
     return page(f"<div class='cover'><div class='circle'>{svg}</div><p>{label}</p></div>", 1080, 1920)

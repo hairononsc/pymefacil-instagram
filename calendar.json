@@ -125,6 +125,17 @@
       "caption": "Vender mucho no siempre es tener dinero.\n\nLa venta se anota el día que despachas, pero el efectivo llega cuando te pagan. Si fías mucho, puedes tener buenas ventas y quedarte corto para el alquiler, la nómina o el suplidor.\n\nQué hacer:\n• Haz un presupuesto de caja cada mes: lo que va a entrar, lo que va a salir y cuánto te queda\n• Cuenta solo el fiado que de verdad vas a cobrar ese mes\n• Ten un colchón de 1 a 3 meses de gastos fijos\n\nEn PymeFácil ves lo vendido, lo cobrado y lo que te deben en un solo lugar. Link en la bio.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
     },
     {
+      "id": "2026-12-12-historia-vender-no-es-dinero",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-12T18:00:00-04:00",
+      "media": [
+        "media/historia-vender-no-es-dinero.jpg"
+      ],
+      "alt_text": "Vender no es lo mismo que tener dinero. Ejemplo: vendido RD$ 250,000, cobrado RD$ 160,000, fiado por cobrar RD$ 90,000.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
+    },
+    {
       "id": "2026-12-15-punto-equilibrio",
       "status": "draft",
       "type": "carousel",
@@ -148,6 +159,17 @@
       "caption": "¿Sabes cuánto tienes que vender cada mes solo para no perder?\n\nSe llama punto de equilibrio y se saca así:\n1. Suma tus gastos fijos (los que pagas vendas o no)\n2. Calcula lo que te deja cada venta: precio menos lo que gastas en esa venta\n3. Divide los gastos fijos entre lo que te deja cada venta\n\nEjemplo de un salón: RD$ 60,000 de gastos fijos ÷ RD$ 400 por servicio = 150 servicios al mes. Desde el 151, ganas.\n\nCuéntanos en los comentarios: ¿ya sabes cuál es el tuyo?\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
     },
     {
+      "id": "2026-12-15-historia-punto-equilibrio",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-15T18:00:00-04:00",
+      "media": [
+        "media/historia-punto-equilibrio.jpg"
+      ],
+      "alt_text": "¿Cuánto vender para no perder? Gastos fijos entre lo que te deja cada venta: RD$ 60,000 entre RD$ 400 son 150 servicios al mes.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
+    },
+    {
       "id": "2026-12-17-cinco-c-fiar",
       "status": "draft",
       "type": "carousel",
@@ -167,6 +189,17 @@
       "caption": "Fiar puede hacer crecer tu negocio… o dejarte el dinero en la calle.\n\nAntes de darle crédito a alguien, revisa las 5 C que usan los bancos:\n• Carácter: ¿te ha pagado antes a tiempo?\n• Capacidad: ¿le entra dinero para pagarte?\n• Capital: ¿debe más de lo que tiene?\n• Colateral: ¿hay algo que respalde la deuda?\n• Condiciones: ¿cómo le va ahora en su trabajo o negocio?\n\nY ponle reglas al fiao: un límite por cliente, un plazo claro y cobra temprano.\n\nGuárdalo y compártelo con otro dueño de negocio.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
     },
     {
+      "id": "2026-12-17-historia-cinco-c",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-17T18:00:00-04:00",
+      "media": [
+        "media/historia-cinco-c.jpg"
+      ],
+      "alt_text": "Antes de fiar, revisa las 5 C: carácter, capacidad, capital, colateral y condiciones.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
+    },
+    {
       "id": "2026-12-19-cuando-pedir",
       "status": "draft",
       "type": "image",
@@ -176,6 +209,17 @@
       ],
       "alt_text": "¿Cuándo volver a pedir? Ejemplo: vendes 10 fardos de agua al día, el suplidor tarda 3 días, más un colchón de 10. Pide cuando te queden 40 fardos.",
       "caption": "¿Cuándo hacer el pedido? Antes de que se acabe.\n\nSaca tu punto de pedido:\nlo que vendes al día × los días que tarda el suplidor + un colchón por si se atrasa.\n\nEjemplo: 10 fardos al día × 3 días + 10 de colchón = pide cuando te queden 40.\n\nEn PymeFácil te avisamos cuando un producto está por agotarse, para que no pierdas la venta. Link en la bio.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
+    },
+    {
+      "id": "2026-12-19-historia-cuando-pedir",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-19T18:00:00-04:00",
+      "media": [
+        "media/historia-cuando-pedir.jpg"
+      ],
+      "alt_text": "¿Cuándo volver a pedir? 10 al día por 3 días más 10 de colchón: pide al llegar a 40.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
     },
     {
       "id": "2026-12-22-descuento-suplidor",
@@ -197,6 +241,17 @@
       "caption": "¿Tu suplidor te ofrece \"2/10, neto 30\"? Ese descuento vale más de lo que parece.\n\nQuiere decir 2 % de descuento si pagas en 10 días; si no, pagas completo a los 30. No tomarlo es como pagar 2 % por quedarte el dinero 20 días: en un año, casi 37 %.\n\nSi consigues dinero más barato que eso, toma el descuento. Y si no hay descuento, paga el último día del plazo: ni antes, ni tarde.\n\nEn PymeFácil ves cuánto le debes a cada suplidor y cuándo vence.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
     },
     {
+      "id": "2026-12-22-historia-descuento-suplidor",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-22T18:00:00-04:00",
+      "media": [
+        "media/historia-descuento-suplidor.jpg"
+      ],
+      "alt_text": "2/10, neto 30 vale casi 37 % al año: pagas RD$ 9,800 el día 10 o RD$ 10,000 el día 30.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
+    },
+    {
       "id": "2026-12-26-cinco-mensual",
       "status": "draft",
       "type": "carousel",
@@ -216,6 +271,17 @@
         "Guárdalo para cuando te ofrezcan un préstamo y compártelo con quien esté por coger uno."
       ],
       "caption": "\"Es na' más 5 % mensual.\"\n\n5 % al mes son 60 % al año. Y si dejas que el interés se acumule, el interés genera más interés: RD$ 50,000 se vuelven casi RD$ 90,000 en un año.\n\nAntes de firmar, pregunta:\n• ¿Cuál es la tasa al año?\n• ¿Qué cargos y comisiones tiene?\n• ¿Cuánto voy a pagar en total?\n• ¿Lo que voy a hacer con ese dinero me deja más de lo que cuesta?\n\nGuárdalo y compártelo con quien esté por coger un préstamo.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #FinanzasParaPymes #TipsParaTuPyme"
+    },
+    {
+      "id": "2026-12-26-historia-cinco-mensual",
+      "status": "draft",
+      "type": "story",
+      "publish_at": "2026-12-26T18:00:00-04:00",
+      "media": [
+        "media/historia-cinco-mensual.jpg"
+      ],
+      "alt_text": "5 % al mes es 60 % al año: RD$ 30,000 de interés por RD$ 50,000. Sin abonar, debes RD$ 89,793 a los 12 meses.",
+      "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
     }
   ]
 }
