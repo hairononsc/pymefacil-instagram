@@ -107,7 +107,7 @@
       "id": "2026-12-10-promo-fiestas",
       "status": "approved",
       "type": "image",
-      "publish_at": "2026-12-10T12:00:00-04:00",
+      "publish_at": "2026-12-09T12:40:00-04:00",
       "media": [
         "media/post-promo-fiestas.jpg"
       ],
@@ -118,7 +118,7 @@
       "id": "2026-12-10-historia-promo-fiestas",
       "status": "approved",
       "type": "story",
-      "publish_at": "2026-12-10T18:00:00-04:00",
+      "publish_at": "2026-12-09T18:00:00-04:00",
       "media": [
         "media/historia-promo-fiestas.jpg"
       ],
