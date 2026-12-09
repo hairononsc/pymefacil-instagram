@@ -1,13 +1,13 @@
-# PymeFácil · Instagram automático
+# PymeFácil · Instagram y Facebook automático
 
-Paquete para preparar y publicar contenido en el Instagram de PymeFácil. Estrategia, perfil y calendario: `docs/perfil-y-estrategia.md`.
+Paquete para preparar y publicar contenido en el Instagram y la Página de Facebook de PymeFácil. Estrategia, perfil y calendario: `docs/perfil-y-estrategia.md`.
 
 ```
 calendar.json            cola de publicaciones (texto, imágenes, fecha, estado)
 state.json               lo ya publicado (lo crea el publicador)
 media/                   imágenes JPEG listas (carrusel, posts, portadas de destacados)
 build/build_media.py     genera las imágenes con la marca (Chrome headless + Inter)
-publisher/publish.py     publica en Instagram vía Graph API
+publisher/publish.py     publica en Instagram y Facebook vía Graph API
 tests/                   prueba de punta a punta con un servidor Meta simulado
 .github/workflows/       publicación automática cada hora (GitHub Actions)
 ```
@@ -19,6 +19,7 @@ python3 publisher/publish.py --dry-run     # valida calendar.json y muestra qué
 python3 publisher/publish.py --verify      # comprueba token y cuenta
 python3 publisher/publish.py               # publica lo que ya toque (máx. 1 por corrida)
 python3 publisher/publish.py --post ID --force   # publica una pieza ahora
+python3 publisher/publish.py --post ID --force --platform facebook   # solo en Facebook
 python3 build/build_media.py [filtro]      # regenera imágenes
 python3 tests/test_publisher.py            # prueba el flujo sin tocar Instagram
 ```
@@ -34,6 +35,27 @@ Nada se publica hasta que cambies `"status": "draft"` a `"approved"` en `calenda
 5. **Imágenes públicas:** Instagram descarga cada imagen desde una URL pública (`MEDIA_BASE_URL` + `media/archivo.jpg`). Opciones: repositorio público de GitHub (`https://raw.githubusercontent.com/OWNER/REPO/main`), GitHub Pages, o un bucket público de Supabase Storage.
 6. **Variables:** copia `.env.example` a `.env` para correr en local, o crea los secretos `IG_USER_ID`, `IG_ACCESS_TOKEN` y `MEDIA_BASE_URL` en GitHub (Settings → Secrets and variables → Actions). Con eso el flujo `.github/workflows/instagram.yml` publica solo.
 7. Corre `--verify`; si responde `Conectado como @...`, cambia la primera pieza a `approved`.
+
+## Facebook
+
+Una pieza sale también en la Página de Facebook si tiene `"platforms": ["instagram", "facebook"]` en `calendar.json`. Sin ese campo sale solo en Instagram (así quedan las piezas viejas y el mosaico, que en Facebook se vería como 6 posts sueltos). Con `"platforms": ["facebook"]` sale solo en Facebook.
+
+- **Imagen:** foto publicada en la Página, con el mismo texto.
+- **Carrusel:** una publicación con todas las fotos.
+- **Historia:** historia de la Página (`photo_stories`).
+- En el texto, "Link en la bio." se cambia por `facebook_link_bio` de `calendar.json`, porque en Facebook no hay bio con enlace.
+- Para usar otras imágenes o texto solo en Facebook: `"facebook": {"media": ["media/x.jpg"], "caption": "..."}`.
+- `state.json` anota Instagram en `published` y Facebook en `facebook`. Si una red falla, la otra no se repite: el siguiente intento solo reintenta la que falta.
+- Sin los secretos `FB_PAGE_ID` y `FB_PAGE_TOKEN` todo sigue igual que antes: solo Instagram.
+
+**ID de la Página y token (una vez):**
+
+1. En el [Explorador de la Graph API](https://developers.facebook.com/tools/explorer/), elige la misma app de Meta del Instagram y pide los permisos `pages_show_list`, `pages_read_engagement` y `pages_manage_posts`. Genera el token y acepta la Página de PymeFácil.
+2. En el [Depurador de tokens](https://developers.facebook.com/tools/debug/accesstoken/), pega ese token y pulsa "Extender el token de acceso" para tener uno de larga duración.
+3. De vuelta en el Explorador, con el token extendido, consulta `me/accounts`. En la fila de PymeFácil están `id` (el `FB_PAGE_ID`) y `access_token` (el `FB_PAGE_TOKEN`). Un token de Página sacado de un token largo no vence mientras sigas siendo administrador y no cambies la contraseña.
+4. Guárdalos en GitHub, en Settings → Secrets and variables → Actions → New repository secret, como `FB_PAGE_ID` y `FB_PAGE_TOKEN`. No los pegues en chats ni en archivos del repo.
+5. En Actions → "Publicar en Instagram y Facebook" → Run workflow, marca "Solo comprobar las cuentas". Debe salir `Facebook: Página «PymeFácil»`.
+6. Prueba real: Run workflow con `post` = un id ya publicado en Instagram y `platform` = `facebook`. Sale solo en Facebook.
 
 ## Notas técnicas
 

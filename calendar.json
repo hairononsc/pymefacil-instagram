@@ -1,5 +1,6 @@
 {
-  "_comentario": "Cola de publicaciones. El publicador solo sube las que tienen status 'approved' y publish_at ya vencido. Cambia 'draft' a 'approved' cuando revises el texto. Horas en America/Santo_Domingo (-04:00).",
+  "_comentario": "Cola de publicaciones. El publicador solo sube las que tienen status 'approved' y publish_at ya vencido. Cambia 'draft' a 'approved' cuando revises el texto. Horas en America/Santo_Domingo (-04:00). Para que una pieza salga también en la Página de Facebook, ponle \"platforms\": [\"instagram\", \"facebook\"]. Sin ese campo sale solo en Instagram (así quedan el mosaico y las piezas viejas).",
+  "facebook_link_bio": "Escríbenos por mensaje y te explicamos.",
   "posts": [
     {
       "id": "2026-11-19-nuevo-inicio",
@@ -202,6 +203,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-05T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-vender-no-es-dinero-01.jpg",
         "media/carrusel-vender-no-es-dinero-02.jpg",
@@ -223,6 +228,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-05T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-vender-no-es-dinero.jpg"
       ],
@@ -234,6 +243,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-07T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-punto-equilibrio-01.jpg",
         "media/carrusel-punto-equilibrio-02.jpg",
@@ -257,6 +270,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-07T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-punto-equilibrio.jpg"
       ],
@@ -268,6 +285,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-09T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-cinco-c-01.jpg",
         "media/carrusel-cinco-c-02.jpg",
@@ -287,6 +308,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-09T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cinco-c.jpg"
       ],
@@ -298,6 +323,10 @@
       "status": "approved",
       "type": "image",
       "publish_at": "2027-01-12T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/post-cuando-pedir.jpg"
       ],
@@ -309,6 +338,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-12T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cuando-pedir.jpg"
       ],
@@ -320,6 +353,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-14T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-descuento-suplidor-01.jpg",
         "media/carrusel-descuento-suplidor-02.jpg",
@@ -339,6 +376,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-14T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-descuento-suplidor.jpg"
       ],
@@ -350,6 +391,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-16T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-cinco-mensual-01.jpg",
         "media/carrusel-cinco-mensual-02.jpg",
@@ -371,6 +416,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-16T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cinco-mensual.jpg"
       ],
