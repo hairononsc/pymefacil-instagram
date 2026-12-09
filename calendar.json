@@ -104,6 +104,28 @@
       "caption": "Colmado, ferretería, boutique o salón: PymeFácil se adapta a tu negocio.\n\n• Colmado: despacha rápido y que no te falte lo que más vendes.\n• Ferretería: sabe quién te debe y qué compras vienen en camino.\n• Boutique: tu catálogo por categorías, con o sin lector de código.\n• Salón: tu agenda de citas por estilista, en una sola vista.\n\n¿Cuál es tu negocio? Cuéntanos en los comentarios y te decimos cómo sacarle provecho.\n\n#PymeFácil #PymesRD #NegociosRD #ColmadosRD #EmprendedoresRD #RepúblicaDominicana"
     },
     {
+      "id": "2026-12-10-promo-fiestas",
+      "status": "approved",
+      "type": "image",
+      "publish_at": "2026-12-10T12:00:00-04:00",
+      "media": [
+        "media/post-promo-fiestas.jpg"
+      ],
+      "alt_text": "Oferta de fiestas de PymeFácil: 50 % de descuento en todos los planes los primeros 3 meses. Starter RD$ 375 al mes (antes RD$ 750), Profesional RD$ 900 (antes RD$ 1,800), Negocio RD$ 1,750 (antes RD$ 3,500). Válido hasta el 31 de diciembre.",
+      "caption": "🎄 Oferta de fiestas: 50 % de descuento en todos los planes de PymeFácil.\n\nPagas la mitad tus primeros 3 meses:\n• Starter: RD$ 375/mes (antes RD$ 750)\n• Profesional: RD$ 900/mes (antes RD$ 1,800)\n• Negocio: RD$ 1,750/mes (antes RD$ 3,500)\n\nDespués de los 3 meses, el precio normal del plan. Aplica a planes mensuales.\n\nVálido hasta el 31 de diciembre. Para aprovecharla, escríbenos por WhatsApp o comenta \"OFERTA\" aquí y te contactamos.\n\nEmpieza el año nuevo con tu negocio en orden.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #RepúblicaDominicana #OfertaNavideña"
+    },
+    {
+      "id": "2026-12-10-historia-promo-fiestas",
+      "status": "approved",
+      "type": "story",
+      "publish_at": "2026-12-10T18:00:00-04:00",
+      "media": [
+        "media/historia-promo-fiestas.jpg"
+      ],
+      "alt_text": "Oferta de fiestas: 50 % en todos los planes de PymeFácil por 3 meses. Responde esta historia o escríbenos por WhatsApp. Hasta el 31 de diciembre.",
+      "_nota": "Si quieres, agrega a mano un sticker de enlace a WhatsApp desde la app."
+    },
+    {
       "id": "2026-12-12-vender-no-es-dinero",
       "status": "draft",
       "type": "carousel",

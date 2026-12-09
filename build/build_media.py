@@ -89,13 +89,22 @@ FONT = ("<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>"
         "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=block' rel='stylesheet'>")
 
 
+ASSETS = ROOT / "build" / "assets"
+
+
+def asset(name):
+    """Imagen de marca (logo, FacilBot) incrustada como data URI."""
+    import base64
+    return "data:image/png;base64," + base64.b64encode((ASSETS / name).read_bytes()).decode()
+
+
 def page(body, w=1080, h=1350):
     return f"<!doctype html><html><head><meta charset='utf-8'>{FONT}<style>{CSS % {'w': w, 'h': h}}</style></head><body>{body}</body></html>"
 
 
 def top(n=None, total=None):
     c = f"<div class='count'>{n}/{total}</div>" if n else ""
-    return f"<div class='top'><div class='brand'>PymeFácil</div>{c}</div>"
+    return f"<div class='top'><div class='brand' style='display:flex;align-items:center;gap:16px'><img src='{asset('logo-pf.png')}' style='width:64px;height:64px;border-radius:16px;box-shadow:0 4px 12px rgba(15,23,42,.12)'>PymeFácil</div>{c}</div>"
 
 
 def dots(n, total):
@@ -496,7 +505,7 @@ SLIDES["carrusel-cinco-mensual-05"] = page(f"""{top(5, T)}<div class='main' styl
 # ---------- Historias 1080x1920 (también sirven para estados de WhatsApp) ----------
 # Zona segura: Instagram tapa ~250 px arriba y abajo con su interfaz, por eso la marca y el pie van más adentro.
 def story(name, eyebrow, title, sub, card, example=True, card_top=1000):
-    body = f"""<div class='top' style='top:250px'><div class='brand'>PymeFácil</div></div>
+    body = f"""<div class='top' style='top:250px'><div class='brand' style='display:flex;align-items:center;gap:16px'><img src='{asset('logo-pf.png')}' style='width:64px;height:64px;border-radius:16px;box-shadow:0 4px 12px rgba(15,23,42,.12)'>PymeFácil</div></div>
   <div class='main' style='top:400px'><span class='eyebrow'>{eyebrow}</span><h1 style='font-size:100px'>{title}</h1>
   <p class='sub'>{sub}</p></div>
   {at(card_top, card)}
@@ -537,6 +546,134 @@ story("cinco-mensual", "TIPS PARA TU PYME", "5 % al mes es <em>60 % al año.</em
       money_rows([('Te prestaron', '', 'RD$ 50,000', INK),
                   ('Interés en 12 meses', 'Pagando el interés cada mes', 'RD$ 30,000', RED),
                   ('Debes a los 12 meses', 'Si no abonas nada', 'RD$ 89,793', RED)]))
+
+
+# ---------- Promoción de fiestas: 50 % en todos los planes (3 meses) ----------
+PROMO_HASTA = "31 de diciembre"   # confirmado por Hairo (9 dic 2026); solo plan mensual, 3 meses
+PROMO_PLANES = [("Starter", "150 ventas al mes · 3 usuarios", "RD$ 750", "RD$ 375"),
+                ("Profesional", "600 ventas al mes · 5 usuarios", "RD$ 1,800", "RD$ 900"),
+                ("Negocio", "Ilimitado · facturación electrónica", "RD$ 3,500", "RD$ 1,750")]
+
+HERO_CSS = """<style>
+.hero{position:absolute;left:0;right:0;top:0;background:linear-gradient(160deg,#3b82f6 0%,#2563eb 45%,#1d4ed8 100%);overflow:hidden}
+.hero .dot{position:absolute;border-radius:50%}
+.hero h1{color:#fff;letter-spacing:-3px}
+.hero h1 em{color:#bbf7d0}
+.hero .sub{color:#dbeafe}
+.hero .eyebrow{background:rgba(255,255,255,.18);color:#fff}
+.wbrand{display:flex;align-items:center;gap:18px}
+.wbrand img{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 18px rgba(15,23,42,.25)}
+.wbrand b{font-size:44px;font-weight:800;color:#fff;letter-spacing:-1px}
+.pill50{display:inline-flex;align-items:baseline;gap:14px;background:#15803d;color:#fff;border-radius:28px;padding:10px 30px 14px;
+ box-shadow:0 14px 30px rgba(21,128,61,.35)}
+.pill50 b{font-size:120px;font-weight:800;letter-spacing:-5px;line-height:1}
+.pill50 span{font-size:34px;font-weight:700;line-height:1.1}
+.plan{display:flex;align-items:center;padding:24px 0;border-top:2px solid #e2e8f0}
+.plan:first-child{border-top:0}
+.plan .n{font-size:38px;font-weight:800}
+.plan .d{font-size:24px;color:#475569;margin-top:4px}
+.plan .p{margin-left:auto;text-align:right;white-space:nowrap}
+.plan .old{font-size:26px;color:#94a3b8;text-decoration:line-through;font-weight:600}
+.plan .new{font-size:50px;font-weight:800;color:#15803d;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.plan .new small{font-size:24px;color:#475569;font-weight:600;letter-spacing:0}
+</style>"""
+
+
+def dots_deco(seed_positions):
+    return "".join(f"<i class='dot' style='left:{x}px;top:{y}px;width:{s}px;height:{s}px;background:{c}'></i>"
+                   for x, y, s, c in seed_positions)
+
+
+DECO = dots_deco([(40, 300, 18, 'rgba(255,255,255,.35)'), (980, 90, 26, '#86efac'), (900, 320, 12, 'rgba(255,255,255,.5)'),
+                  (520, 60, 14, '#86efac'), (160, 520, 10, 'rgba(255,255,255,.4)'), (1010, 540, 16, 'rgba(255,255,255,.3)'),
+                  (-60, -60, 260, 'rgba(255,255,255,.06)'), (780, 430, 380, 'rgba(255,255,255,.07)')])
+
+
+def promo_plans():
+    rows = "".join(f"<div class='plan'><div><div class='n'>{n}</div><div class='d'>{d}</div></div><div class='p'>"
+                   f"<div class='old'>{a}/mes</div><div class='new'>{b} <small>/mes</small></div></div></div>"
+                   for n, d, a, b in PROMO_PLANES)
+    return (f"<div class='card' style='padding:16px 48px 28px'>{rows}"
+            "<div style='margin-top:10px;background:#f1f5f9;border-radius:18px;padding:16px 22px;font-size:25px;color:#334155;font-weight:600'>"
+            "Pagas la mitad los primeros 3 meses. Después, el precio normal del plan.</div></div>")
+
+
+SLIDES["post-promo-fiestas"] = page(f"""{HERO_CSS}
+  <div class='hero' style='height:720px'>{DECO}
+   <div style='position:absolute;top:56px;left:72px' class='wbrand'><img src='{asset("logo-pf.png")}'><b>PymeFácil</b></div>
+   <div style='position:absolute;top:190px;left:72px;width:620px'>
+    <span class='eyebrow'>OFERTA DE FIESTAS</span>
+    <div class='pill50'><b>50%</b><span>de descuento<br>en todos los planes</span></div>
+    <p class='sub' style='font-size:34px;margin-top:28px'>Empieza el año nuevo con tu negocio en orden.</p></div>
+   <img src='{asset("facilbot-exito.png")}' style='position:absolute;right:-10px;top:250px;width:350px'></div>
+  {at(650, promo_plans())}
+  <div style='position:absolute;left:40px;right:40px;bottom:46px;text-align:center;font-size:28px;font-weight:700;white-space:nowrap'>
+   Escríbenos por WhatsApp o comenta "OFERTA" · <span style='color:#1d4ed8'>Hasta el {PROMO_HASTA}</span></div>""")
+
+SLIDES["historia-promo-fiestas"] = (page(f"""{HERO_CSS}
+  <div class='hero' style='height:1060px'>{DECO}
+   <div style='position:absolute;top:250px;left:72px' class='wbrand'><img src='{asset("logo-pf.png")}'><b>PymeFácil</b></div>
+   <div style='position:absolute;top:400px;left:72px;right:72px'>
+    <span class='eyebrow'>OFERTA DE FIESTAS</span>
+    <div class='pill50'><b>50%</b><span>de descuento<br>en todos los planes</span></div>
+    <p class='sub' style='margin-top:28px;width:560px'>Empieza el año nuevo con tu negocio en orden.</p></div>
+   <img src='{asset("facilbot-exito.png")}' style='position:absolute;right:20px;top:600px;width:340px'></div>
+  {at(1000, promo_plans())}
+  <div style='position:absolute;left:72px;right:72px;bottom:250px;text-align:center'>
+   <div style='font-size:32px;font-weight:800'>Responde esta historia o escríbenos por WhatsApp</div>
+   <div style='font-size:28px;font-weight:600;color:#475569;margin-top:12px'>Hasta el {PROMO_HASTA} · @pymefacil.do</div></div>""", 1080, 1920), 1920)
+
+
+# ---------- WhatsApp: estados (1080x1920) "Consejo de FacilBot" ----------
+WA_TIPS = [
+    ("vender-no-es-dinero", "Vender no es lo mismo que <em>tener dinero.</em>",
+     ["La venta se anota hoy; el dinero llega cuando te pagan.", "El alquiler, la nómina y el suplidor no esperan.",
+      "Haz cada mes tu presupuesto de caja: lo que entra, lo que sale y lo que queda."],
+     "Ten un colchón de 1 a 3 meses de gastos fijos."),
+    ("punto-equilibrio", "¿Cuánto vender <em>para no perder?</em>",
+     ["Suma tus gastos fijos del mes.", "Calcula lo que te deja cada venta: precio menos lo que te cuesta.",
+      "Divide: gastos fijos ÷ lo que te deja cada venta."],
+     "RD$ 60,000 ÷ RD$ 400 = 150 ventas al mes para no perder."),
+    ("cinco-c", "Antes de fiar, <em>revisa las 5 C.</em>",
+     ["Carácter y capacidad: ¿paga a tiempo y le entra dinero?", "Capital y colateral: ¿cuánto debe y qué lo respalda?",
+      "Condiciones: ¿cómo le va ahora en su trabajo o negocio?"],
+     "Pon un límite por cliente y un plazo claro desde el principio."),
+    ("cuando-pedir", "¿Cuándo <em>volver a pedir?</em>",
+     ["Mira cuánto vendes al día.", "Multiplícalo por los días que tarda el suplidor.", "Súmale un colchón por si se atrasa."],
+     "10 al día × 3 días + 10 de colchón: pide al llegar a 40."),
+    ("descuento-suplidor", "El descuento del suplidor <em>vale oro.</em>",
+     ["\"2/10, neto 30\": 2 % menos si pagas en 10 días.", "No tomarlo es como pagar casi 37 % al año por ese dinero.",
+      "Si no hay descuento, paga el último día del plazo."],
+     "Factura de RD$ 10,000: RD$ 9,800 el día 10 o RD$ 10,000 el día 30."),
+    ("cinco-mensual", "El \"5 % mensual\" <em>no es poquito.</em>",
+     ["5 % al mes son 60 % al año.", "Si el interés se acumula, sale en casi 80 %.",
+      "Pregunta la tasa al año y el total a pagar antes de firmar."],
+     "RD$ 50,000 sin abonar al 5 % mensual: debes RD$ 89,793 en un año."),
+]
+
+
+def wa_status(name, title, bullets, ejemplo):
+    items = "".join(f"<div style='display:flex;gap:24px;align-items:flex-start;padding:30px 0;border-top:{'0' if i == 0 else '2px solid #e2e8f0'}'>"
+                    f"<div style='flex:none;width:58px;height:58px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:32px;font-weight:800;"
+                    f"display:flex;align-items:center;justify-content:center'>{i + 1}</div>"
+                    f"<div style='font-size:42px;font-weight:600;line-height:1.3'>{b}</div></div>" for i, b in enumerate(bullets))
+    body = f"""{HERO_CSS}
+  <div class='hero' style='height:960px'>{DECO}
+   <div style='position:absolute;top:200px;left:72px' class='wbrand'><img src='{asset("logo-pf.png")}'><b>PymeFácil</b></div>
+   <div style='position:absolute;top:340px;left:72px;width:620px'>
+    <span class='eyebrow'>CONSEJO PARA TU NEGOCIO</span>
+    <h1 style='font-size:92px;line-height:1.05'>{title}</h1></div>
+   <img src='{asset("facilbot-sugerencia.png")}' style='position:absolute;right:20px;top:440px;width:360px'></div>
+  {at(880, f"<div class='card' style='padding:14px 48px 30px'>{items}"
+           f"<div style='margin-top:12px;background:#dcfce7;border-radius:20px;padding:28px 30px;font-size:36px;color:#166534;font-weight:700'>{ejemplo}</div></div>")}
+  <div style='position:absolute;left:72px;right:72px;bottom:150px;display:flex;justify-content:space-between;align-items:center'>
+   <span style='font-size:28px;font-weight:700;color:#1d4ed8'>Más consejos en Instagram: @pymefacil.do</span>
+   <span style='font-size:22px;color:#475569;font-weight:500'>Datos de ejemplo</span></div>"""
+    SLIDES[f"whatsapp-{name}"] = (page(body, 1080, 1920), 1920)
+
+
+for _t in WA_TIPS:
+    wa_status(*_t)
 
 
 def cover(label):
