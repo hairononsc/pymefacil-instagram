@@ -501,7 +501,7 @@ def story(name, eyebrow, title, sub, card, example=True, card_top=1000):
   <p class='sub'>{sub}</p></div>
   {at(card_top, card)}
   <div style='position:absolute;left:72px;right:72px;bottom:290px;display:flex;justify-content:space-between;align-items:center'>
-   <span style='font-size:30px;font-weight:700;color:#1d4ed8'>Sigue a PymeFácil para más tips</span>
+   <span style='font-size:30px;font-weight:700;color:#1d4ed8'>Más tips en @pymefacil.do</span>
    <span style='font-size:24px;color:#475569;font-weight:500'>{'Datos de ejemplo' if example else ''}</span></div>"""
     SLIDES[f"historia-{name}"] = (page(body, 1080, 1920), 1920)
 
