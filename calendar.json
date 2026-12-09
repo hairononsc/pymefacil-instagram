@@ -127,7 +127,7 @@
     },
     {
       "id": "2026-12-12-vender-no-es-dinero",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
       "publish_at": "2026-12-12T12:00:00-04:00",
       "media": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "2026-12-12-historia-vender-no-es-dinero",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-12T18:00:00-04:00",
       "media": [
@@ -159,7 +159,7 @@
     },
     {
       "id": "2026-12-15-punto-equilibrio",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
       "publish_at": "2026-12-15T12:00:00-04:00",
       "media": [
@@ -182,7 +182,7 @@
     },
     {
       "id": "2026-12-15-historia-punto-equilibrio",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-15T18:00:00-04:00",
       "media": [
@@ -193,7 +193,7 @@
     },
     {
       "id": "2026-12-17-cinco-c-fiar",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
       "publish_at": "2026-12-17T12:00:00-04:00",
       "media": [
@@ -212,7 +212,7 @@
     },
     {
       "id": "2026-12-17-historia-cinco-c",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-17T18:00:00-04:00",
       "media": [
@@ -223,7 +223,7 @@
     },
     {
       "id": "2026-12-19-cuando-pedir",
-      "status": "draft",
+      "status": "approved",
       "type": "image",
       "publish_at": "2026-12-19T12:00:00-04:00",
       "media": [
@@ -234,7 +234,7 @@
     },
     {
       "id": "2026-12-19-historia-cuando-pedir",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-19T18:00:00-04:00",
       "media": [
@@ -245,7 +245,7 @@
     },
     {
       "id": "2026-12-22-descuento-suplidor",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
       "publish_at": "2026-12-22T12:00:00-04:00",
       "media": [
@@ -264,7 +264,7 @@
     },
     {
       "id": "2026-12-22-historia-descuento-suplidor",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-22T18:00:00-04:00",
       "media": [
@@ -275,7 +275,7 @@
     },
     {
       "id": "2026-12-26-cinco-mensual",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
       "publish_at": "2026-12-26T12:00:00-04:00",
       "media": [
@@ -296,7 +296,7 @@
     },
     {
       "id": "2026-12-26-historia-cinco-mensual",
-      "status": "draft",
+      "status": "approved",
       "type": "story",
       "publish_at": "2026-12-26T18:00:00-04:00",
       "media": [
