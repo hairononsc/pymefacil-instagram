@@ -1,5 +1,6 @@
 {
-  "_comentario": "Cola de publicaciones. El publicador solo sube las que tienen status 'approved' y publish_at ya vencido. Cambia 'draft' a 'approved' cuando revises el texto. Horas en America/Santo_Domingo (-04:00).",
+  "_comentario": "Cola de publicaciones. El publicador solo sube las que tienen status 'approved' y publish_at ya vencido. Cambia 'draft' a 'approved' cuando revises el texto. Horas en America/Santo_Domingo (-04:00). Para que una pieza salga también en la Página de Facebook, ponle \"platforms\": [\"instagram\", \"facebook\"]. Sin ese campo sale solo en Instagram (así quedan el mosaico y las piezas viejas).",
+  "facebook_link_bio": "Escríbenos por mensaje y te explicamos.",
   "posts": [
     {
       "id": "2026-11-19-nuevo-inicio",
@@ -198,10 +199,43 @@
       "_nota": "Si quieres, agrega a mano un sticker de enlace a WhatsApp desde la app."
     },
     {
+      "id": "2026-12-10-fb-oferta-mosaico",
+      "status": "approved",
+      "type": "image",
+      "publish_at": "2026-12-10T12:00:00-04:00",
+      "platforms": [
+        "facebook"
+      ],
+      "media": [
+        "media/mosaico-oferta-completo.jpg"
+      ],
+      "alt_text": "Oferta de fiestas de PymeFácil: 50 % de descuento en todos los planes los primeros 3 meses. Starter RD$ 375 al mes (antes RD$ 750), Profesional RD$ 900 (antes RD$ 1,800), Negocio RD$ 1,750 (antes RD$ 3,500). Hasta el 31 de diciembre.",
+      "caption": "Tu sistema, a mitad de precio.\n\n🎄 Oferta de fiestas en PymeFácil: 50 % de descuento en todos los planes mensuales durante tus primeros 3 meses.\n\n• Starter: RD$ 375/mes (antes RD$ 750)\n• Profesional: RD$ 900/mes (antes RD$ 1,800)\n• Negocio: RD$ 1,750/mes (antes RD$ 3,500)\n\nDespués de los 3 meses, el precio normal del plan. Válido hasta el 31 de diciembre. Escríbenos por WhatsApp o comenta \"OFERTA\" y te contactamos.\n\n#PymeFácil #PymesRD #NegociosRD #EmprendedoresRD #RepúblicaDominicana #OfertaNavideña",
+      "_nota": "Solo Facebook: el mosaico de Instagram como una sola imagen."
+    },
+    {
+      "id": "2026-12-10-fb-historia-promo-fiestas",
+      "status": "approved",
+      "type": "story",
+      "publish_at": "2026-12-10T18:00:00-04:00",
+      "platforms": [
+        "facebook"
+      ],
+      "media": [
+        "media/historia-promo-fiestas.jpg"
+      ],
+      "alt_text": "Oferta de fiestas: 50 % en todos los planes de PymeFácil por 3 meses. Responde esta historia o escríbenos por WhatsApp. Hasta el 31 de diciembre.",
+      "_nota": "Solo Facebook: la historia de la promo que ya salió en Instagram."
+    },
+    {
       "id": "2027-01-05-vender-no-es-dinero",
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-05T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-vender-no-es-dinero-01.jpg",
         "media/carrusel-vender-no-es-dinero-02.jpg",
@@ -223,6 +257,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-05T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-vender-no-es-dinero.jpg"
       ],
@@ -234,6 +272,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-07T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-punto-equilibrio-01.jpg",
         "media/carrusel-punto-equilibrio-02.jpg",
@@ -257,6 +299,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-07T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-punto-equilibrio.jpg"
       ],
@@ -268,6 +314,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-09T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-cinco-c-01.jpg",
         "media/carrusel-cinco-c-02.jpg",
@@ -287,6 +337,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-09T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cinco-c.jpg"
       ],
@@ -298,6 +352,10 @@
       "status": "approved",
       "type": "image",
       "publish_at": "2027-01-12T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/post-cuando-pedir.jpg"
       ],
@@ -309,6 +367,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-12T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cuando-pedir.jpg"
       ],
@@ -320,6 +382,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-14T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-descuento-suplidor-01.jpg",
         "media/carrusel-descuento-suplidor-02.jpg",
@@ -339,6 +405,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-14T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-descuento-suplidor.jpg"
       ],
@@ -350,6 +420,10 @@
       "status": "approved",
       "type": "carousel",
       "publish_at": "2027-01-16T12:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/carrusel-cinco-mensual-01.jpg",
         "media/carrusel-cinco-mensual-02.jpg",
@@ -371,6 +445,10 @@
       "status": "approved",
       "type": "story",
       "publish_at": "2027-01-16T18:00:00-04:00",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
       "media": [
         "media/historia-cinco-mensual.jpg"
       ],
