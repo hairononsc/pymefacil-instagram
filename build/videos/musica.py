@@ -80,6 +80,7 @@ BOMBO, TOM, PALO = tambor(130, 50, 0.3), tambor(260, 190, 0.2, 0.25), tambor(520
 RASPA_L, RASPA_C = raspa(0.13, 22), raspa(0.05, 70)
 
 PULSO = 0.5
+FUERTE = ev.get("fuerte", False)   # más bombo y bajo, marimba grave y un golpe en cada corte
 ACORDES = [(48, [64, 67, 72]), (45, [64, 69, 72]), (41, [65, 69, 72]), (43, [65, 67, 71])]  # C, Am, F, G
 MELODIA = [0, None, 1, 2, None, 1, 2, None, 0, None, 2, 1, None, 2, 1, None]  # en corcheas, dos compases
 
@@ -104,7 +105,7 @@ for c in range(compases):
         t = t0 + k * PULSO
         if t >= fin:
             break
-        pon(BOMBO, t, 0.55 if t >= entra else 0.3)
+        pon(BOMBO, t, (0.55 if t >= entra else 0.3) * (1.5 if FUERTE else 1))
     if t0 + 2 > entra:
         for k in (3, 6, 7, 11, 14, 15):   # tambora
             t = t0 + k * PULSO / 4
@@ -112,12 +113,12 @@ for c in range(compases):
                 pon(TOM if k in (7, 14, 15) else PALO, t, 0.2, -0.3, 0.15)
     for k, m in ((0, raiz - 12), (1.5, raiz - 12), (2, raiz - 5), (3.5, raiz - 5)):
         if t0 + k * PULSO < fin:
-            pon(bajo(m), t0 + k * PULSO, 0.34)
+            pon(bajo(m), t0 + k * PULSO, 0.5 if FUERTE else 0.34)
     for k in range(8):
         paso = MELODIA[(c % 2) * 8 + k]
         t = t0 + k * PULSO / 2
         if paso is not None and t < fin:
-            pon(marimba(notas[paso]), t, 0.2, -0.15, 0.5)
+            pon(marimba(notas[paso] - 12 * FUERTE), t, 0.2, -0.15, 0.5)
             if t >= final:       # el cierre sube una octava
                 pon(marimba(notas[paso] + 12), t, 0.09, 0.3, 0.6)
 
@@ -130,6 +131,10 @@ for t in ev["cortes"]:            # el toldo
     x = tiempo(d)
     pon(banda(rng.normal(size=len(x)), 400, 2600) * np.sin(np.pi * x / d) ** 3, t - d / 2, 0.38, 0, 0.3)
     pon(BOMBO, t, 0.35)
+if FUERTE:
+    golpe = tambor(95, 36, 1.1, 0.5)
+    for t in [0, *ev["cortes"], fin]:
+        pon(golpe, t, 0.85, 0, 0.35)
 for t in ev["paginas"]:
     x = tiempo(0.35)
     pon(banda(rng.normal(size=len(x)), 1200, 5000) * np.sin(np.pi * x / 0.35) ** 2, t, 0.12)
@@ -162,9 +167,9 @@ if ev.get("voz"):
         baja[max(0, i - SR // 10):i + len(x) + SR // 10] = 1
     k = SR // 8
     baja = np.convolve(baja, np.ones(k) / k, "same")
-    mezcla = mezcla * (0.62 * (1 - 0.66 * baja))[:, None] + habla[:, None] * 0.95
+    mezcla = mezcla * (0.62 * (1 - 0.66 * baja))[:, None] + habla[:, None] * (0.5 if FUERTE else 0.95)   # la voz ruda ya viene comprimida
     mezcla = np.tanh(mezcla * 1.6)
-mezcla *= 0.84 / np.abs(mezcla).max()
+mezcla *= (0.62 if FUERTE else 0.84) / np.abs(mezcla).max()
 s = int(0.25 * SR)
 mezcla[-s:] *= np.linspace(1, 0, s)[:, None]
 

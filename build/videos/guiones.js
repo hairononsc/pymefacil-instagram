@@ -207,7 +207,7 @@ const FERRE = [
 ];
 const EJEMPLO = '<div style="text-align:center;font-size:13px;font-weight:600;color:#475569">Datos de ejemplo</div>';
 // En qué segundo arranca cada frase. Al cambiar la voz se ajusta aquí y las pantallas la siguen.
-const F = { gancho: 0.15, eliges: 2.75, adapta: 4.7, negocios: 7.7, materiales: 8.85, almacen: 10.95, mostrador: 12.8, caja: 14.75, despacho: 16.3, prueba: 18.45, ayuda: 19.75 };
+const F = { gancho: 0.2, eliges: 2.8, adapta: 4.3, negocios: 6.75, materiales: 7.85, almacen: 9.7, mostrador: 11.85, caja: 13.8, despacho: 15.15, prueba: 17.35, ayuda: 18.45 };
 const T_PROD = [0.1, 0.4, 0.7].map((d) => F.mostrador + d);
 const ENTREGA = (n) => (n === 3 ? 'Entregado completo' : n ? `Entregar ${n} de 3 · lo demás, pendiente` : 'Marca lo que entregas');
 
@@ -234,13 +234,13 @@ const puesto = (e, t, d, t0) => `<div class="tarj fila" style="padding:10px 12px
 const flecha = (t0) => `<div style="text-align:center;color:#2563eb;font-weight:800;font-size:18px;line-height:23px" data-a="ver,${t0},.2">↓</div>`;
 
 GUIONES.ferreteria = {
-  dura: 22.5, cortes: [2.5, 7.5, 12.5, 18], listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
+  dura: 21.5, fuerte: true, cortes: [2.5, 6.5, 11.5, 17], listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
   voz: [['ferreteria-1', F.gancho], ['ferreteria-2', F.eliges], ['ferreteria-3', F.negocios], ['ferreteria-4', F.mostrador], ['ferreteria-5', F.caja], ['ferreteria-6', F.despacho], ['ferreteria-7', F.prueba]],
   html: `
   ${escena(0, 2.5, `${titular('PymeFácil\nte lo hace\n*fácil.*', -0.95, { tam: 136, top: 318 })}
     ${calleFerre('calle', `<img id="botA" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}`)}
-  ${escena(2.5, 7.5, `
-    ${titular('Tú eliges\n*cómo vender.*', F.eliges, { sale: F.adapta - 0.2 })}
+  ${escena(2.5, 6.5, `
+    ${titular('Elige cómo\n*quieres vender.*', F.eliges, { sale: F.adapta - 0.2 })}
     ${titular('Y la app\n*se adapta a ti.*', F.adapta + 0.05)}
     ${telefono(2.3, `
       <div class="ui"><div class="barra">¿Cómo atiendes a tus clientes?</div><div class="cuerpo">
@@ -250,17 +250,17 @@ GUIONES.ferreteria = {
         ${toque(165, 215, F.adapta - 0.8)}</div></div>
       <div class="ui" data-a="pagina,${F.adapta - 0.15},.45"><div class="barra">Tu forma de trabajar</div><div class="cuerpo">${dice('¡Listo! Así se mueve una venta en tu negocio.', F.adapta + 0.35)}
         ${puesto('🗒️', 'Mostrador', 'arma el pedido', F.adapta + 0.5)}${flecha(F.adapta + 0.75)}${puesto('🧾', 'Caja', 'cobra', F.adapta + 0.85)}${flecha(F.adapta + 1.1)}${puesto('📦', 'Despacho', 'entrega', F.adapta + 1.2)}</div></div>`)}`)}
-  ${escena(7.5, 12.5, `
+  ${escena(6.5, 11.5, `
     ${titular('Hecha para\n*tu negocio:*', F.negocios, { top: 310 })}
     ${negocio(F.negocios + 0.45, 580, 'ferreteria', 'Ferreterías')}
     ${negocio(F.materiales, 930, 'materiales', 'Materiales de construcción')}
     ${negocio(F.almacen, 1280, 'almacen', 'Almacenes<br>grandes')}`)}
-  ${escena(12.5, 18, `
+  ${escena(11.5, 17, `
     ${titular('El mostrador\n*arma el pedido.*', F.mostrador, { tam: 88, sale: F.caja - 0.25 })}
     ${titular('La caja\n*cobra.*', F.caja, { tam: 88, sale: F.despacho - 0.25 })}
     ${titular('Y despacho\n*entrega.*', F.despacho, { tam: 88 })}
     ${recorrido()}
-    ${telefono(12.3, `
+    ${telefono(11.3, `
       <div class="ui">${a390(`${encabezado('Vender', 'Mostrador', '#eff6ff', '#bfdbfe', '#1e40af')}
         <div style="margin:10px 16px 0;padding:11px 14px;border:1px solid #7c8798;border-radius:12px;background:#fff;font-size:15px;font-weight:600">Constructora Díaz</div>
         ${rejillaFerre('m', false)}${EJEMPLO}${totalFerre('m', 'ENVIAR A CAJA →', '#2563eb')}`)}
@@ -277,7 +277,7 @@ GUIONES.ferreteria = {
           ${[['40', 'Cemento gris 42.5 kg', 'Patio · fila 3'], ['10', 'Varilla 3/8 × 20 pies', 'Patio · varillas'], ['2', 'Pintura Tropical galón', 'Tienda · pasillo 4']].map(([q, n, w], i) => `<div id="fila${i}" style="display:flex;align-items:center;gap:13px;padding:13px;border-radius:12px;margin-bottom:7px"><span id="check${i}" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none">✓</span><div><div style="font-size:16px"><b>${q}</b> · ${n}</div><div style="font-size:13px;color:#64748b">${w}</div></div></div>`).join('')}
           <div id="entregar" style="height:54px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;margin-top:12px"></div></div>${EJEMPLO}`)}
         ${toque(42, 154, F.despacho + 0.3)}${toque(42, 213, F.despacho + 0.55)}${toque(42, 272, F.despacho + 0.8)}</div>`, 636)}`)}
-  ${escena(18, 22.6, `${titular('Pruébala\n*gratis.*', F.prueba - 0.15, { tam: 128, top: 310 })}
+  ${escena(17, 21.6, `${titular('Pruébala\n*gratis.*', F.prueba - 0.15, { tam: 128, top: 310 })}
     <div class="abs" style="left:72px;top:630px;background:#fff;color:#0f172a;border-radius:30px;padding:28px 40px 28px 30px;display:flex;align-items:center;gap:24px;font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-1px;box-shadow:0 18px 40px rgba(15,31,77,.35)" data-a="pop,${F.ayuda},.5"><svg width="82" height="82" viewBox="0 0 24 24" style="flex:none"><path d="M12 2.5a9.3 9.3 0 0 0-8 14L2.6 21.4l5-1.3A9.3 9.3 0 1 0 12 2.5z" fill="#15803d"/><path d="M8 10.2h8M8 13.6h5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><div>Y si quieres, te ayudamos<br>por WhatsApp</div></div>
     ${calleFerre('calleFin', `<img id="botFin" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}
     <div class="abs" style="left:0;right:0;top:1578px;text-align:center;color:#fff;font-size:44px;font-weight:800" data-a="sube,${F.ayuda + 0.9}">pymefacil.com.do<div style="font-size:32px;font-weight:500;color:#dbeafe;margin-top:4px">y en Google Play para Android</div></div>`)}`,

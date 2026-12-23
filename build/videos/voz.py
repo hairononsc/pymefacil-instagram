@@ -4,8 +4,10 @@
 Los .wav ya están en voz/: solo hace falta correrlo si cambia un texto.
 Necesita: pip install onnxruntime phonemizer-fork espeakng-loader numpy
 y el modelo kokoro-multi-lang-v1_0 (https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
-Uso: python3 voz.py CARPETA_DEL_MODELO [voz]     # 28 = mujer, 29 = hombre
+Uso: python3 voz.py CARPETA_DEL_MODELO [ruda|hombre|mujer]
+"ruda" mezcla el hombre en español (29) con el más grave del modelo (17), la baja un poco y le da cuerpo con ffmpeg.
 """
+import subprocess
 import sys
 import wave
 from pathlib import Path
@@ -23,7 +25,7 @@ SR = 24000
 # "Pime" y "guátsap" van como suenan, para que la voz los diga bien.
 FRASES = {
     "ferreteria-1": "Pime Fácil te lo hace fácil.",
-    "ferreteria-2": "Tú eliges cómo quieres vender, y la app se adapta a tu forma de trabajar.",
+    "ferreteria-2": "Elige cómo quieres vender, y la app se adapta a tu forma de trabajar.",
     "ferreteria-3": "¿Tienes una ferretería, vendes materiales de construcción, o manejas un almacén grande?",
     "ferreteria-4": "El mostrador arma el pedido,",
     "ferreteria-5": "la caja cobra,",
@@ -32,7 +34,10 @@ FRASES = {
 }
 
 modelo = Path(sys.argv[1])
-voz = int(sys.argv[2]) if len(sys.argv) > 2 else 28
+voz = sys.argv[2] if len(sys.argv) > 2 else "ruda"
+MEZCLA = {"ruda": {29: 0.5, 17: 0.5}, "hombre": {29: 1.0}, "mujer": {28: 1.0}}[voz]
+CUERPO = ("rubberband=pitch=0.93,highpass=f=60,bass=g=4:f=130,equalizer=f=2800:t=q:w=1:g=3,"
+          "acompressor=threshold=-20dB:ratio=4:attack=5:release=90:makeup=3,asoftclip=type=tanh:threshold=0.7")
 salida = Path(__file__).parent / "voz"
 salida.mkdir(exist_ok=True)
 
@@ -47,8 +52,12 @@ espeak = EspeakBackend("es-419", preserve_punctuation=True, with_stress=True)
 for nombre, texto in FRASES.items():
     fonemas = espeak.phonemize([texto])[0].strip().replace("tʃ", "ʧ").replace("dʒ", "ʤ")
     ids = [fichas[c] for c in fonemas if c in fichas]
-    x = red.run(None, {"tokens": np.array([[0, *ids, 0]], dtype=np.int64), "style": estilos[voz][len(ids)],
-                       "speed": np.array([1.0], dtype=np.float32)})[0].ravel()
+    x = red.run(None, {"tokens": np.array([[0, *ids, 0]], dtype=np.int64), "style": sum(estilos[v][len(ids)] * p for v, p in MEZCLA.items()).astype(np.float32),
+                       "speed": np.array([1.12 if voz == "ruda" else 1.0], dtype=np.float32)})[0].ravel()
+    if voz == "ruda":
+        x = np.frombuffer(subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", CUERPO, "-f", "f32le", "-ar", str(SR), "-"],
+            input=(x / np.abs(x).max() * 0.8).astype("<f4").tobytes(), stdout=subprocess.PIPE, check=True).stdout, "<f4")
     suena = np.flatnonzero(np.abs(x) > 0.01)
     x = x[max(0, suena[0] - 480):suena[-1] + 2400]
     x = x / np.abs(x).max() * 0.9
