@@ -207,7 +207,7 @@ const FERRE = [
 ];
 const EJEMPLO = '<div style="text-align:center;font-size:13px;font-weight:600;color:#475569">Datos de ejemplo</div>';
 // En qué segundo arranca cada frase. Al cambiar la voz se ajusta aquí y las pantallas la siguen.
-const F = { gancho: 0.2, eliges: 2.8, adapta: 4.3, negocios: 6.75, materiales: 7.85, almacen: 9.7, mostrador: 11.85, caja: 13.8, despacho: 15.15, prueba: 17.35, ayuda: 18.45 };
+const F = { gancho: 0.2, eliges: 2.9, adapta: 4.4, negocios: 6.75, materiales: 7.9, almacen: 9.85, mostrador: 11.85, caja: 13.8, despacho: 15.15, prueba: 17.35, ayuda: 18.45 };
 const T_PROD = [0.1, 0.4, 0.7].map((d) => F.mostrador + d);
 const ENTREGA = (n) => (n === 3 ? 'Entregado completo' : n ? `Entregar ${n} de 3 · lo demás, pendiente` : 'Marca lo que entregas');
 
@@ -234,7 +234,7 @@ const puesto = (e, t, d, t0) => `<div class="tarj fila" style="padding:10px 12px
 const flecha = (t0) => `<div style="text-align:center;color:#2563eb;font-weight:800;font-size:18px;line-height:23px" data-a="ver,${t0},.2">↓</div>`;
 
 GUIONES.ferreteria = {
-  dura: 21.5, fuerte: true, cortes: [2.5, 6.5, 11.5, 17], listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
+  dura: 21.5, cortes: [2.5, 6.5, 11.5, 17], listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
   voz: [['ferreteria-1', F.gancho], ['ferreteria-2', F.eliges], ['ferreteria-3', F.negocios], ['ferreteria-4', F.mostrador], ['ferreteria-5', F.caja], ['ferreteria-6', F.despacho], ['ferreteria-7', F.prueba]],
   html: `
   ${escena(0, 2.5, `${titular('PymeFácil\nte lo hace\n*fácil.*', -0.95, { tam: 136, top: 318 })}
@@ -305,6 +305,9 @@ GUIONES.ferreteria = {
     el('entregar').textContent = ENTREGA(hechas); el('entregar').style.background = hechas === 3 ? '#15803d' : '#b45309';
   },
 };
+
+// El mismo reel con voz de mujer.
+GUIONES['ferreteria-mujer'] = { ...GUIONES.ferreteria, voz: GUIONES.ferreteria.voz.map(([n, t]) => [n.replace('ferreteria', 'ferreteria-mujer'), t]) };
 
 function marca(id, si) {
   const n = el(id);

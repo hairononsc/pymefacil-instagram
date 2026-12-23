@@ -81,5 +81,5 @@ function ver(t) {
 /** Lo que tiene que sonar y cuándo: cortes, toques y avisos de "listo". */
 function sonidos() {
   const de = (fx) => animados.filter((x) => x.a && x.a.fx === fx).map((x) => x.a.t);
-  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [], voz: guion.voz || [], fuerte: !!guion.fuerte });
+  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [], voz: guion.voz || [] });
 }
