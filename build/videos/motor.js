@@ -35,7 +35,7 @@ function titular(texto, t0, { top = 330, tam = 96, sale } = {}) {
 }
 
 const escena = (a, b, html) => `<div class="escena" data-de="${a}" data-hasta="${b}">${html}</div>`;
-const telefono = (t0, uis) => `<div class="tel" data-a="tel,${t0},.7"><div class="vidrio">${uis}</div></div>`;
+const telefono = (t0, uis, top = 606) => `<div class="tel" style="top:${top}px" data-a="tel,${t0},.7"><div class="vidrio">${uis}</div></div>`;
 const toque = (x, y, t) => `<div class="toque" style="left:${x}px;top:${y}px" data-a="toque,${t},.6"></div>`;
 
 /** El toldo que baja y tapa el cambio de escena. */
@@ -81,5 +81,5 @@ function ver(t) {
 /** Lo que tiene que sonar y cuándo: cortes, toques y avisos de "listo". */
 function sonidos() {
   const de = (fx) => animados.filter((x) => x.a && x.a.fx === fx).map((x) => x.a.t);
-  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [] });
+  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [], voz: guion.voz || [] });
 }

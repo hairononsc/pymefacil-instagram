@@ -7,7 +7,7 @@ calendar.json            cola de publicaciones (texto, imágenes, fecha, estado)
 state.json               lo ya publicado (lo crea el publicador)
 media/                   imágenes JPEG listas (carrusel, posts, portadas de destacados)
 build/build_media.py     genera las imágenes con la marca (Chrome headless + Inter)
-build/videos/            genera los videos promo 1080x1920 con música (node build/videos/render.js [general|belleza|ropa|colmado])
+build/videos/            genera los videos promo 1080x1920 con música (node build/videos/render.js [general|belleza|ropa|colmado|ferreteria])
 publisher/publish.py     publica en Instagram vía Graph API
 tests/                   prueba de punta a punta con un servidor Meta simulado
 .github/workflows/       publicación automática cada hora (GitHub Actions)

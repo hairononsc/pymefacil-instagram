@@ -7,6 +7,7 @@ Uso: python3 musica.py '<json de sonidos()>' salida.wav
 import json
 import sys
 import wave
+from pathlib import Path
 
 import numpy as np
 
@@ -146,6 +147,23 @@ M = len(eco) + L
 moj = np.fft.irfft(np.fft.rfft(eco, M, axis=0) * np.fft.rfft(ir, M, axis=0), M, axis=0)[:N]
 mezcla = seco[:N] + 0.45 * moj
 mezcla = np.tanh(mezcla / np.abs(mezcla).max() * 1.5)
+
+# Voz: entra al frente y la música baja mientras habla.
+if ev.get("voz"):
+    habla = np.zeros(N)
+    baja = np.zeros(N)
+    for nombre, t in ev["voz"]:
+        with wave.open(str(Path(__file__).parent / "voz" / f"{nombre}.wav")) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), "<i2") / 32768
+            sr = w.getframerate()
+        x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+        i = int(t * SR)
+        habla[i:i + len(x)] += x[:N - i]
+        baja[max(0, i - SR // 10):i + len(x) + SR // 10] = 1
+    k = SR // 8
+    baja = np.convolve(baja, np.ones(k) / k, "same")
+    mezcla = mezcla * (0.62 * (1 - 0.66 * baja))[:, None] + habla[:, None] * 0.95
+    mezcla = np.tanh(mezcla * 1.6)
 mezcla *= 0.84 / np.abs(mezcla).max()
 s = int(0.25 * SR)
 mezcla[-s:] *= np.linspace(1, 0, s)[:, None]

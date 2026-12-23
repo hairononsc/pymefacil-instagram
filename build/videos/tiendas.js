@@ -75,6 +75,14 @@ function tienda(tipo) {
     ${letrero(...t.letra)}${vitrina(ADENTRO[tipo]())}${puerta(t.puerta)}${toldoTienda(t.t1, t.t2)}`;
 }
 
+/** Lo que una ferretería tiene afuera: fundas de cemento, tubos y varillas. Suelo en y = 0. */
+function materiales() {
+  const funda = (x, y) => `<rect x="${x}" y="${y}" width="118" height="46" rx="12" fill="#cbd5e1"/><rect x="${x + 26}" y="${y + 10}" width="66" height="26" rx="4" fill="#2563eb"/>`;
+  return [[0, -46], [124, -46], [248, -46], [62, -92], [186, -92], [124, -138]].map(([x, y]) => funda(x, y)).join('');
+}
+const tubos = () => ['#f8fafc', '#e2e8f0', '#f8fafc', '#cbd5e1'].map((c, i) =>
+  `<g transform="translate(${i * 24} 0) rotate(5)"><rect x="0" y="${-430 + i * 26}" width="17" height="${430 - i * 26}" fill="${c}"/><ellipse cx="8.5" cy="${-430 + i * 26}" rx="8.5" ry="4" fill="#64748b"/></g>`).join('');
+
 function palma(x, y, k = 1) {
   const hojas = [-165, -140, -100, -60, -25, 5].map((g) => `<path d="M0 0q60-46 130 8q-66-18-130 8z" transform="rotate(${g})" fill="#15803d"/>`).join('');
   return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0q-16 190 4 400h24q-22-210-8-400z" fill="#92400e"/>${hojas}</g>`;

@@ -199,6 +199,87 @@ const GUIONES = {
   },
 };
 
+// ------------------------------------------------------------ Ferretería
+// Pantallas del lienzo "PymeFacil · Rubros", página Ferretería (Forma B).
+const FERRE = [
+  ['Cemento gris 42.5 kg', 370, 120, 'CG', '#f3e8ff', '#7e22ce', 40], ['Varilla 3/8 × 20 pies', 245, 64, 'V3', '#d1fae5', '#047857', 10], ['Pintura Tropical galón', 600, 12, 'PT', '#fce7f3', '#be185d', 2],
+  ['Clavos 2½ (libra)', 85, 300, 'C2', '#fef3c7', '#92400e', 0], ['Arena lavada (metro)', 1900, 18, 'AL', '#dbeafe', '#1e40af', 0], ['Tubo PVC ½ × 19', 210, 75, 'TP', '#e0f2fe', '#0369a1', 0],
+];
+const EJEMPLO = '<div style="text-align:center;font-size:13px;font-weight:600;color:#475569">Datos de ejemplo</div>';
+const T_PROD = [3.25, 3.7, 4.15];
+const ENTREGA = (n) => (n === 3 ? 'Entregado completo' : n ? `Entregar ${n} de 3 · lo demás, pendiente` : 'Marca lo que entregas');
+
+const a390 = (html) => `<div style="width:390px;height:591px;transform:scale(.84615);transform-origin:0 0;display:flex;flex-direction:column;position:relative">${html}</div>`;
+const rejillaFerre = (pre, listos) => `<div style="padding:10px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px">${FERRE.map(([n, p, s, i, c, k, q], j) => `
+  <div id="${pre}p${j}" style="position:relative;border-radius:14px;outline:${listos && q ? 2 : 1}px solid ${listos && q ? '#15803d' : '#e2e8f0'};background:#fff;overflow:hidden">
+    <div style="height:60px;background:${c};color:${k};display:grid;place-items:center;font-size:22px;font-weight:700">${i}</div>
+    <div style="padding:7px 8px 8px"><div style="font-size:12.5px;line-height:16px;height:32px;font-weight:500">${n}</div><div class="b num" style="font-size:13.5px;margin-top:2px">${RD(p)}</div><div style="font-size:11px;color:#64748b">${s} en stock</div></div>
+    ${q ? `<span id="${pre}q${j}" class="num" style="position:absolute;top:5px;right:5px;min-width:30px;height:28px;border-radius:99px;background:#15803d;color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center;border:2px solid #fff">${listos ? q : ''}</span>` : ''}
+  </div>`).join('')}</div>`;
+const encabezado = (t, chip, fondo, borde, tinta) => `<div style="background:#fff;border-bottom:1px solid #e2e8f0;padding:14px 16px 10px 20px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:20px;font-weight:700">${t}</span><span style="padding:8px 14px;border-radius:12px;border:1px solid ${borde};background:${fondo};color:${tinta};font-size:15px;font-weight:700">${chip}</span></div>`;
+const totalFerre = (id, boton, color) => `<div style="margin-top:auto;background:#fff;border-top:1px solid #e2e8f0;padding:10px 16px 22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span style="font-size:14px;color:#475569" id="${id}n">52 artículos</span><span class="num" style="font-size:20px;font-weight:800" id="${id}t">RD$ 18,450</span></div><div id="${id}b" style="height:52px;border-radius:14px;background:${color};color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;letter-spacing:.3px">${boton}</div></div>`;
+
+const PASOS = ['Mostrador', 'Caja', 'Despacho'];
+const recorrido = () => `<div class="abs" style="left:72px;right:72px;top:536px;display:flex;align-items:center;gap:14px">${PASOS.map((p, i) => `${i ? `<div style="flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden"><div id="tramo${i}" style="height:100%;background:#bbf7d0"></div></div>` : ''}<div id="paso${i}" style="font-size:32px;font-weight:800;padding:12px 24px;border-radius:99px">${p}</div>`).join('')}</div>`;
+
+const calleFerre = (id, bot) => `<div class="abs" style="inset:0"><div class="abs" style="inset:0;transform:scale(.98);transform-origin:0 1500px">${calle(['ferreteria'], { id, cables: false }).replace('</svg>', `<g transform="translate(468 1500)">${tubos()}</g><g transform="translate(650 1552)">${materiales()}</g></svg>`)}</div>${bot}</div>`;
+
+GUIONES.ferreteria = {
+  dura: 15.5, cortes: [2.5, 11], listo: [6.95, 9.9, 12],
+  voz: [['ferreteria-1', 0.15], ['ferreteria-2', 2.85], ['ferreteria-3', 5.85], ['ferreteria-4', 8.3], ['ferreteria-5', 11.35]],
+  html: `
+  ${escena(0, 2.5, `${titular('PymeFácil\nte lo hace\n*fácil.*', -0.95, { tam: 136, top: 318 })}
+    ${calleFerre('calle', `<img id="botA" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}`)}
+  ${escena(2.5, 11, `
+    ${titular('El mostrador\n*arma el pedido.*', 2.75, { tam: 88, sale: 5.3 })}
+    ${titular('La caja\n*lo cobra.*', 5.55, { tam: 88, sale: 7.8 })}
+    ${titular('Despacho sabe\n*qué entregar.*', 8.05, { tam: 88 })}
+    ${recorrido()}
+    ${telefono(2.3, `
+      <div class="ui">${a390(`${encabezado('Vender', 'Mostrador', '#eff6ff', '#bfdbfe', '#1e40af')}
+        <div style="margin:10px 16px 0;padding:11px 14px;border:1px solid #7c8798;border-radius:12px;background:#fff;font-size:15px;font-weight:600">Constructora Díaz</div>
+        ${rejillaFerre('m', false)}${EJEMPLO}${totalFerre('m', 'ENVIAR A CAJA →', '#2563eb')}`)}
+        ${toque(62, 146, T_PROD[0])}${toque(165, 146, T_PROD[1])}${toque(268, 146, T_PROD[2])}${toque(165, 466, 4.7)}</div>
+      <div class="ui" data-a="pagina,5.25,.5">${a390(`${encabezado('Vender', '● Caja 1', '#f0fdf4', '#bbf7d0', '#166534')}
+        <div style="background:#dbeafe;color:#1e40af;padding:12px 16px;font-size:14px;font-weight:700">Cobrando el pedido de Luis · Constructora Díaz</div>
+        ${rejillaFerre('c', true)}${EJEMPLO}${totalFerre('c', 'COBRAR', '#15803d')}
+        <div style="position:absolute;inset:0;background:rgba(15,23,42,.45)" data-a="ver,6.8,.2"></div>
+        <div style="position:absolute;left:24px;right:24px;top:170px;background:#fff;border-radius:22px;padding:26px;text-align:center" data-a="pop,6.85,.45"><div style="width:76px;height:76px;border-radius:50%;background:#15803d;margin:0 auto 12px;display:grid;place-items:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div style="font-size:22px;font-weight:800">Venta cobrada</div><div class="num" style="font-size:32px;font-weight:800;color:#166534;margin-top:4px">RD$ 18,450</div></div>`)}
+        ${toque(165, 466, 6.4)}</div>
+      <div class="ui" data-a="pagina,7.75,.5">${a390(`${encabezado('Pedidos', 'Por entregar', '#eff6ff', '#bfdbfe', '#1e40af')}
+        <div style="margin:14px 16px;background:#fff;border:2px solid #2563eb;border-radius:16px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:700">Constructora Díaz</span><span class="chip verde" style="font-size:14px;padding:4px 12px">Pagado</span></div>
+          <div style="font-size:14px;color:#475569;margin:6px 0 12px">Marca lo que va saliendo.</div>
+          ${[['40', 'Cemento gris 42.5 kg', 'Patio · fila 3'], ['10', 'Varilla 3/8 × 20 pies', 'Patio · varillas'], ['2', 'Pintura Tropical galón', 'Tienda · pasillo 4']].map(([q, n, w], i) => `<div id="fila${i}" style="display:flex;align-items:center;gap:13px;padding:13px;border-radius:12px;margin-bottom:7px"><span id="check${i}" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none">✓</span><div><div style="font-size:16px"><b>${q}</b> · ${n}</div><div style="font-size:13px;color:#64748b">${w}</div></div></div>`).join('')}
+          <div id="entregar" style="height:54px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;margin-top:12px"></div></div>${EJEMPLO}`)}
+        ${toque(42, 154, 8.55)}${toque(42, 213, 8.95)}${toque(42, 272, 9.35)}</div>`, 636)}`)}
+  ${escena(11, 15.6, `${titular('Pruébala\n*gratis.*', 11.25, { tam: 128, top: 310 })}
+    <div class="abs" style="left:72px;top:630px;background:#fff;color:#0f172a;border-radius:30px;padding:28px 40px 28px 30px;display:flex;align-items:center;gap:24px;font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-1px;box-shadow:0 18px 40px rgba(15,31,77,.35)" data-a="pop,12.35,.5"><svg width="82" height="82" viewBox="0 0 24 24" style="flex:none"><path d="M12 2.5a9.3 9.3 0 0 0-8 14L2.6 21.4l5-1.3A9.3 9.3 0 1 0 12 2.5z" fill="#15803d"/><path d="M8 10.2h8M8 13.6h5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><div>Y si quieres, te ayudamos<br>por WhatsApp</div></div>
+    ${calleFerre('calleFin', `<img id="botFin" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}
+    <div class="abs" style="left:0;right:0;top:1578px;text-align:center;color:#fff;font-size:44px;font-weight:800" data-a="sube,13.3">pymefacil.com.do<div style="font-size:32px;font-weight:500;color:#dbeafe;margin-top:4px">y en Google Play para Android</div></div>`)}`,
+  reloj(t) {
+    flota('botA', t); flota('botFin', t);
+    let total = 0, piezas = 0;
+    T_PROD.forEach((t0, j) => {
+      const q = Math.round(FERRE[j][6] * suave(tramo(t, t0 + 0.2, 0.4)));
+      total += q * FERRE[j][1]; piezas += q;
+      el(`mq${j}`).textContent = q; el(`mq${j}`).style.opacity = q ? 1 : 0;
+      el(`mp${j}`).style.outline = q ? '2px solid #15803d' : '1px solid #e2e8f0';
+    });
+    el('mt').textContent = RD(total); el('mn').textContent = `${piezas} artículos`;
+    presiona('mb', t, 4.95); presiona('cb', t, 6.65);
+    const paso = t < 5.4 ? 0 : t < 7.9 ? 1 : 2;
+    PASOS.forEach((_, i) => { const n = el(`paso${i}`); n.style.background = i === paso ? '#fff' : 'rgba(255,255,255,.18)'; n.style.color = i === paso ? '#1d4ed8' : '#fff'; });
+    el('tramo1').style.width = tramo(t, 5.1, 0.4) * 100 + '%'; el('tramo2').style.width = tramo(t, 7.6, 0.4) * 100 + '%';
+    let hechas = 0;
+    [8.8, 9.2, 9.6].forEach((t0, i) => {
+      const si = t > t0; hechas += si;
+      el(`fila${i}`).style.background = si ? '#f0fdf4' : '#f8fafc';
+      el(`check${i}`).style.background = si ? '#15803d' : '#fff'; el(`check${i}`).style.boxShadow = `inset 0 0 0 2px ${si ? '#15803d' : '#94a3b8'}`;
+    });
+    el('entregar').textContent = ENTREGA(hechas); el('entregar').style.background = hechas === 3 ? '#15803d' : '#b45309';
+  },
+};
+
 function marca(id, si) {
   const n = el(id);
   n.style.borderColor = si ? '#2563eb' : '#e2e8f0';
