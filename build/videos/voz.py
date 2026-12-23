@@ -23,10 +23,12 @@ SR = 24000
 # "Pime" y "guátsap" van como suenan, para que la voz los diga bien.
 FRASES = {
     "ferreteria-1": "Pime Fácil te lo hace fácil.",
-    "ferreteria-2": "El mostrador arma el pedido.",
-    "ferreteria-3": "La caja lo cobra.",
-    "ferreteria-4": "Y despacho sabe qué entregar.",
-    "ferreteria-5": "Pruébala gratis. Y si quieres, te ayudamos por guátsap.",
+    "ferreteria-2": "Tú eliges cómo quieres vender, y la app se adapta a tu forma de trabajar.",
+    "ferreteria-3": "¿Tienes una ferretería, vendes materiales de construcción, o manejas un almacén grande?",
+    "ferreteria-4": "El mostrador arma el pedido,",
+    "ferreteria-5": "la caja cobra,",
+    "ferreteria-6": "y despacho entrega.",
+    "ferreteria-7": "Pruébala gratis. Y si quieres, te ayudamos por guátsap.",
 }
 
 modelo = Path(sys.argv[1])

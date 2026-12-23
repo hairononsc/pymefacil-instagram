@@ -63,7 +63,29 @@ const TIENDAS = {
   salon: { pared: '#fbcfe8', borde: '#f472b6', t1: '#be185d', t2: '#fff', puerta: '#9d174d', letra: ['Salón Yani', '#9d174d', '#fff', 52] },
   boutique: { pared: '#a7f3d0', borde: '#34d399', t1: '#0f766e', t2: '#fff', puerta: '#115e59', letra: ['Boutique Karla', '#115e59', '#fff', 50] },
   ferreteria: { pared: '#fdba74', borde: '#ea580c', t1: '#1e40af', t2: '#fff', puerta: '#1e3a8a', letra: ['Ferretería Peña', '#1e3a8a', '#fff', 48] },
+  materiales: { pared: '#fde68a', borde: '#ca8a04', t1: '#15803d', t2: '#fff', letra: ['Materiales', '#14532d', '#fff', 56], frente: patio },
+  almacen: { pared: '#bfdbfe', borde: '#3b82f6', t1: '#0f172a', t2: '#fbbf24', letra: ['Almacén', '#0f1f4d', '#fff', 56], frente: nave },
 };
+
+/** Patio de materiales: arena, bloques, varillas y cemento. */
+function patio() {
+  const bloque = (x, y) => `<rect x="${x}" y="${y}" width="62" height="36" rx="3" fill="#94a3b8"/><rect x="${x + 9}" y="${y + 8}" width="18" height="20" fill="#475569"/><rect x="${x + 35}" y="${y + 8}" width="18" height="20" fill="#475569"/>`;
+  return `<rect x="36" y="420" width="428" height="380" fill="#78350f"/><rect x="36" y="420" width="428" height="300" fill="#92400e" opacity=".55"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<rect x="${56 + i * 17}" y="440" width="9" height="360" fill="${i % 2 ? '#cbd5e1' : '#94a3b8'}"/>`).join('')}
+    ${[[330, 764], [396, 764], [330, 726], [396, 726], [363, 688], [330, 650], [396, 650]].map(([x, y]) => bloque(x, y)).join('')}
+    <path d="M110 800q80-170 128-170t118 170z" fill="#fbbf24"/><path d="M150 800q60-120 88-120t70 120z" fill="#fcd34d"/>
+    <g transform="translate(146 800) scale(.62)">${[[0, -46], [124, -46], [62, -92]].map(([x, y]) => `<rect x="${x}" y="${y}" width="118" height="46" rx="12" fill="#e2e8f0"/><rect x="${x + 26}" y="${y + 10}" width="66" height="26" rx="4" fill="#2563eb"/>`).join('')}</g>`;
+}
+
+/** Nave de almacén: portón abierto con tramos de cajas. */
+function nave() {
+  const caja = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x + w / 2 - 7}" y="${y}" width="14" height="${h}" fill="#fff" opacity=".45"/>`;
+  return `<rect x="50" y="420" width="400" height="380" fill="#1e293b"/>${[0, 1, 2].map((i) => `<rect x="50" y="${420 + i * 18}" width="400" height="14" fill="#94a3b8"/>`).join('')}
+    ${[590, 700].map((y) => `<rect x="62" y="${y}" width="376" height="10" fill="#ea580c"/>`).join('')}<rect x="62" y="486" width="10" height="314" fill="#2563eb"/><rect x="245" y="486" width="10" height="314" fill="#2563eb"/><rect x="428" y="486" width="10" height="314" fill="#2563eb"/>
+    ${caja(80, 522, 74, 68, '#d97706')}${caja(160, 538, 78, 52, '#b45309')}${caja(264, 530, 70, 60, '#b45309')}${caja(342, 516, 78, 74, '#d97706')}
+    ${caja(80, 636, 80, 64, '#b45309')}${caja(168, 626, 70, 74, '#d97706')}${caja(264, 620, 84, 80, '#d97706')}${caja(356, 642, 66, 58, '#b45309')}
+    ${caja(82, 730, 70, 70, '#d97706')}${caja(158, 742, 80, 58, '#b45309')}${caja(266, 736, 74, 64, '#b45309')}${caja(346, 726, 76, 74, '#d97706')}`;
+}
 
 function tienda(tipo) {
   const t = TIENDAS[tipo];
@@ -72,7 +94,7 @@ function tienda(tipo) {
   return `<rect x="26" y="120" width="448" height="20" rx="6" fill="${t.borde}"/>${baranda}
     <rect x="10" y="170" width="480" height="630" fill="${t.pared}"/><rect x="10" y="170" width="480" height="14" fill="${t.borde}"/>
     <rect x="10" y="730" width="480" height="70" fill="${t.borde}"/>
-    ${letrero(...t.letra)}${vitrina(ADENTRO[tipo]())}${puerta(t.puerta)}${toldoTienda(t.t1, t.t2)}`;
+    ${letrero(...t.letra)}${t.frente ? t.frente() : vitrina(ADENTRO[tipo]()) + puerta(t.puerta)}${toldoTienda(t.t1, t.t2)}`;
 }
 
 /** Lo que una ferretería tiene afuera: fundas de cemento, tubos y varillas. Suelo en y = 0. */
