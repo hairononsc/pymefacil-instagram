@@ -37,6 +37,7 @@ STATE = Path(os.environ.get("STATE_FILE", ROOT / "state.json"))
 CAPTION_MAX = 2200      # límite de Instagram
 HASHTAGS_MAX = 30       # límite de Instagram
 IMAGE_MAX_BYTES = 8 * 1024 * 1024
+VIDEO_MAX_BYTES = 95 * 1024 * 1024  # GitHub no acepta archivos de más de 100 MB
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 10
 CONTAINER_TTL = timedelta(hours=20)  # los contenedores de Meta expiran a las 24 h
 TRANSIENT_CODES = {1, 2, 4, 17, 32, 341, 613}  # errores de Meta que valen la pena reintentar
@@ -78,10 +79,10 @@ def validate(post: dict) -> list[str]:
     kind = post.get("type")
     media = post.get("media") or []
     caption = post.get("caption", "")
-    if kind not in ("image", "carousel", "story"):
-        errs.append(f"{pid}: type debe ser 'image', 'carousel' o 'story'")
-    if kind in ("image", "story") and len(media) != 1:
-        errs.append(f"{pid}: {'una historia' if kind == 'story' else 'una imagen'} necesita exactamente 1 archivo en media")
+    if kind not in ("image", "carousel", "story", "reel"):
+        errs.append(f"{pid}: type debe ser 'image', 'carousel', 'story' o 'reel'")
+    if kind in ("image", "story", "reel") and len(media) != 1:
+        errs.append(f"{pid}: {({'story': 'una historia', 'reel': 'un reel'}.get(kind, 'una imagen'))} necesita exactamente 1 archivo en media")
     if kind == "carousel" and not (CAROUSEL_MIN <= len(media) <= CAROUSEL_MAX):
         errs.append(f"{pid}: un carrusel necesita entre {CAROUSEL_MIN} y {CAROUSEL_MAX} imágenes")
     if len(caption) > CAPTION_MAX:
@@ -101,6 +102,13 @@ def validate(post: dict) -> list[str]:
         f = ROOT / rel
         if not f.exists():
             errs.append(f"{pid}: no existe {rel}")
+            continue
+        if kind == "reel":
+            if f.stat().st_size > VIDEO_MAX_BYTES:
+                errs.append(f"{pid}: {rel} pesa más de 95 MB")
+            with f.open("rb") as fh:
+                if f.suffix.lower() != ".mp4" or fh.read(8)[4:] != b"ftyp":
+                    errs.append(f"{pid}: {rel} debe ser un video MP4")
             continue
         if f.stat().st_size > IMAGE_MAX_BYTES:
             errs.append(f"{pid}: {rel} pesa más de 8 MB")
@@ -202,6 +210,11 @@ def build_container(g: Graph, post: dict) -> str:
     alt = post.get("alt_text")
     if post["type"] == "story":  # las historias no llevan texto ni alt_text en la API; stickers y enlaces se ponen a mano
         cid = g.container(image_url=media_url(post["media"][0]), media_type="STORIES")
+    elif post["type"] == "reel":  # portada_ms: fotograma que sale de portada en la cuadrícula
+        cid = g.container(media_type="REELS", video_url=media_url(post["media"][0]), caption=post["caption"],
+                          share_to_feed="true", thumb_offset=post.get("portada_ms", 1000))
+        g.wait_finished(cid, timeout=600)  # Meta tarda más en procesar un video
+        return cid
     elif post["type"] == "image":
         params = {"image_url": media_url(post["media"][0]), "caption": post["caption"]}
         if isinstance(alt, str) and alt:

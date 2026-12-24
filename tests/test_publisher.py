@@ -55,5 +55,16 @@ r = run("--post", "prueba-historia", "--force")
 media_posts = [b for m, e, b in fake_graph.LOG if m == "POST" and e == "media"]
 check(r.returncode == 0 and len(media_posts) == 1 and media_posts[0].get("media_type") == "STORIES" and "caption" not in media_posts[0],
       "historia = 1 contenedor STORIES sin texto")
+# reel: un contenedor REELS con video, texto y portada
+cal["posts"].append({"id": "prueba-reel", "status": "approved", "type": "reel", "caption": "Prueba de reel", "portada_ms": 1500,
+    "publish_at": (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(), "media": ["media/video-ferreteria-voz1.mp4"]})
+cal["posts"].append({**cal["posts"][-1], "id": "reel-malo", "media": cal["posts"][2]["media"]})
+(tmp / "cal.json").write_text(json.dumps(cal)); fake_graph.LOG.clear()
+r = run("--post", "reel-malo", "--force"); check(r.returncode == 1 and "MP4" in r.stderr, "un reel que no es MP4 no pasa la validación")
+cal["posts"].pop(); (tmp / "cal.json").write_text(json.dumps(cal))
+r = run("--post", "prueba-reel", "--force")
+media_posts = [b for m, e, b in fake_graph.LOG if m == "POST" and e == "media"]
+check(r.returncode == 0 and len(media_posts) == 1 and media_posts[0].get("media_type") == "REELS" and media_posts[0]["caption"] == "Prueba de reel"
+      and media_posts[0]["thumb_offset"] == "1500", "reel = 1 contenedor REELS con texto y portada")
 env["IG_ACCESS_TOKEN"] = "MAL"; r = run("--verify"); check("token venció" in r.stderr or r.returncode != 0, "token malo da error claro")
 print("\nTodo bien.")
