@@ -206,9 +206,6 @@ const FERRE = [
   ['Clavos 2½ (libra)', 85, 300, 'C2', '#fef3c7', '#92400e', 0], ['Arena lavada (metro)', 1900, 18, 'AL', '#dbeafe', '#1e40af', 0], ['Tubo PVC ½ × 19', 210, 75, 'TP', '#e0f2fe', '#0369a1', 0],
 ];
 const EJEMPLO = '<div style="text-align:center;font-size:13px;font-weight:600;color:#475569">Datos de ejemplo</div>';
-// En qué segundo arranca cada frase. Al cambiar la voz se ajusta aquí y las pantallas la siguen.
-const F = { gancho: 0.2, eliges: 2.9, adapta: 4.4, negocios: 6.75, materiales: 7.9, almacen: 9.85, mostrador: 11.85, caja: 13.8, despacho: 15.15, prueba: 17.35, ayuda: 18.45 };
-const T_PROD = [0.1, 0.4, 0.7].map((d) => F.mostrador + d);
 const ENTREGA = (n) => (n === 3 ? 'Entregado completo' : n ? `Entregar ${n} de 3 · lo demás, pendiente` : 'Marca lo que entregas');
 
 const a390 = (html) => `<div style="width:390px;height:591px;transform:scale(.84615);transform-origin:0 0;display:flex;flex-direction:column;position:relative">${html}</div>`;
@@ -233,16 +230,19 @@ const negocio = (t0, y, tipo, nombre) => `<div class="abs" style="left:72px;righ
 const puesto = (e, t, d, t0) => `<div class="tarj fila" style="padding:10px 12px" data-a="uisube,${t0}"><span style="font-size:27px">${e}</span><div><div class="b" style="font-size:16px">${t}</div><div class="sub" style="font-size:13px">${d}</div></div></div>`;
 const flecha = (t0) => `<div style="text-align:center;color:#2563eb;font-weight:800;font-size:18px;line-height:23px" data-a="ver,${t0},.2">↓</div>`;
 
-GUIONES.ferreteria = {
-  dura: 21.5, cortes: [2.5, 6.5, 11.5, 17], listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
-  voz: [['ferreteria-1', F.gancho], ['ferreteria-2', F.eliges], ['ferreteria-3', F.negocios], ['ferreteria-4', F.mostrador], ['ferreteria-5', F.caja], ['ferreteria-6', F.despacho], ['ferreteria-7', F.prueba]],
+/** El reel de ferreterías. F: segundo en que arranca cada frase; c: los cuatro cortes. Con otra voz solo cambian esos números. */
+const ferreteria = (voz, F, c, dura) => {
+  const T_PROD = [0.1, 0.4, 0.7].map((d) => F.mostrador + d);
+  return {
+  dura, cortes: c, listo: [F.adapta + 1.3, F.caja + 0.8, F.despacho + 1.15, F.ayuda],
+  voz: [F.gancho, F.eliges, F.negocios, F.mostrador, F.caja, F.despacho, F.prueba].map((t, i) => [`${voz}-${i + 1}`, t]),
   html: `
-  ${escena(0, 2.5, `${titular('PymeFácil\nte lo hace\n*fácil.*', -0.95, { tam: 136, top: 318 })}
+  ${escena(0, c[0], `${titular('PymeFácil\nte lo hace\n*fácil.*', -0.95, { tam: 136, top: 318 })}
     ${calleFerre('calle', `<img id="botA" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}`)}
-  ${escena(2.5, 6.5, `
+  ${escena(c[0], c[1], `
     ${titular('Elige cómo\n*quieres vender.*', F.eliges, { sale: F.adapta - 0.2 })}
     ${titular('Y la app\n*se adapta a ti.*', F.adapta + 0.05)}
-    ${telefono(2.3, `
+    ${telefono(c[0] - 0.2, `
       <div class="ui"><div class="barra">¿Cómo atiendes a tus clientes?</div><div class="cuerpo">
         ${forma('🧾', 'Despacho y cobro yo mismo', 'La misma persona vende y cobra.', ['Caja'])}
         ${forma('🏪', 'Uno toma el pedido y otro cobra', 'El mostrador arma el pedido, la caja cobra y despacho entrega.', ['Mostrador', 'Caja', 'Despacho'], 'formaB', 'ferreterías, materiales de construcción, almacenes grandes')}
@@ -250,17 +250,17 @@ GUIONES.ferreteria = {
         ${toque(165, 215, F.adapta - 0.8)}</div></div>
       <div class="ui" data-a="pagina,${F.adapta - 0.15},.45"><div class="barra">Tu forma de trabajar</div><div class="cuerpo">${dice('¡Listo! Así se mueve una venta en tu negocio.', F.adapta + 0.35)}
         ${puesto('🗒️', 'Mostrador', 'arma el pedido', F.adapta + 0.5)}${flecha(F.adapta + 0.75)}${puesto('🧾', 'Caja', 'cobra', F.adapta + 0.85)}${flecha(F.adapta + 1.1)}${puesto('📦', 'Despacho', 'entrega', F.adapta + 1.2)}</div></div>`)}`)}
-  ${escena(6.5, 11.5, `
+  ${escena(c[1], c[2], `
     ${titular('Hecha para\n*tu negocio:*', F.negocios, { top: 310 })}
     ${negocio(F.negocios + 0.45, 580, 'ferreteria', 'Ferreterías')}
     ${negocio(F.materiales, 930, 'materiales', 'Materiales de construcción')}
     ${negocio(F.almacen, 1280, 'almacen', 'Almacenes<br>grandes')}`)}
-  ${escena(11.5, 17, `
+  ${escena(c[2], c[3], `
     ${titular('El mostrador\n*arma el pedido.*', F.mostrador, { tam: 88, sale: F.caja - 0.25 })}
     ${titular('La caja\n*cobra.*', F.caja, { tam: 88, sale: F.despacho - 0.25 })}
     ${titular('Y despacho\n*entrega.*', F.despacho, { tam: 88 })}
     ${recorrido()}
-    ${telefono(11.3, `
+    ${telefono(c[2] - 0.2, `
       <div class="ui">${a390(`${encabezado('Vender', 'Mostrador', '#eff6ff', '#bfdbfe', '#1e40af')}
         <div style="margin:10px 16px 0;padding:11px 14px;border:1px solid #7c8798;border-radius:12px;background:#fff;font-size:15px;font-weight:600">Constructora Díaz</div>
         ${rejillaFerre('m', false)}${EJEMPLO}${totalFerre('m', 'ENVIAR A CAJA →', '#2563eb')}`)}
@@ -277,7 +277,7 @@ GUIONES.ferreteria = {
           ${[['40', 'Cemento gris 42.5 kg', 'Patio · fila 3'], ['10', 'Varilla 3/8 × 20 pies', 'Patio · varillas'], ['2', 'Pintura Tropical galón', 'Tienda · pasillo 4']].map(([q, n, w], i) => `<div id="fila${i}" style="display:flex;align-items:center;gap:13px;padding:13px;border-radius:12px;margin-bottom:7px"><span id="check${i}" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none">✓</span><div><div style="font-size:16px"><b>${q}</b> · ${n}</div><div style="font-size:13px;color:#64748b">${w}</div></div></div>`).join('')}
           <div id="entregar" style="height:54px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:800;margin-top:12px"></div></div>${EJEMPLO}`)}
         ${toque(42, 154, F.despacho + 0.3)}${toque(42, 213, F.despacho + 0.55)}${toque(42, 272, F.despacho + 0.8)}</div>`, 636)}`)}
-  ${escena(17, 21.6, `${titular('Pruébala\n*gratis.*', F.prueba - 0.15, { tam: 128, top: 310 })}
+  ${escena(c[3], dura + 0.1, `${titular('Pruébala\n*gratis.*', F.prueba - 0.15, { tam: 128, top: 310 })}
     <div class="abs" style="left:72px;top:630px;background:#fff;color:#0f172a;border-radius:30px;padding:28px 40px 28px 30px;display:flex;align-items:center;gap:24px;font-size:42px;font-weight:800;line-height:1.15;letter-spacing:-1px;box-shadow:0 18px 40px rgba(15,31,77,.35)" data-a="pop,${F.ayuda},.5"><svg width="82" height="82" viewBox="0 0 24 24" style="flex:none"><path d="M12 2.5a9.3 9.3 0 0 0-8 14L2.6 21.4l5-1.3A9.3 9.3 0 1 0 12 2.5z" fill="#15803d"/><path d="M8 10.2h8M8 13.6h5.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><div>Y si quieres, te ayudamos<br>por WhatsApp</div></div>
     ${calleFerre('calleFin', `<img id="botFin" class="abs" src="${BOT('exito')}" style="width:500px;left:560px;top:956px">`)}
     <div class="abs" style="left:0;right:0;top:1578px;text-align:center;color:#fff;font-size:44px;font-weight:800" data-a="sube,${F.ayuda + 0.9}">pymefacil.com.do<div style="font-size:32px;font-weight:500;color:#dbeafe;margin-top:4px">y en Google Play para Android</div></div>`)}`,
@@ -304,11 +304,14 @@ GUIONES.ferreteria = {
     });
     el('entregar').textContent = ENTREGA(hechas); el('entregar').style.background = hechas === 3 ? '#15803d' : '#b45309';
   },
+  };
 };
 
-// El mismo reel con otras voces: solo cambian los .wav.
-for (const [nombre, pre] of [['ferreteria-mujer', 'ferreteria-mujer'], ['ferreteria-chatterbox-hombre', 'chatterbox-hombre'], ['ferreteria-chatterbox-mujer', 'chatterbox-mujer']])
-  GUIONES[nombre] = { ...GUIONES.ferreteria, voz: GUIONES.ferreteria.voz.map(([n, t]) => [n.replace('ferreteria', pre), t]) };
+const RITMO = [{ gancho: 0.2, eliges: 2.9, adapta: 4.4, negocios: 6.75, materiales: 7.9, almacen: 9.85, mostrador: 11.85, caja: 13.8, despacho: 15.15, prueba: 17.35, ayuda: 18.45 }, [2.5, 6.5, 11.5, 17], 21.5];
+for (const [nombre, voz] of [['ferreteria', 'ferreteria'], ['ferreteria-mujer', 'ferreteria-mujer'], ['ferreteria-chatterbox-hombre', 'chatterbox-hombre'], ['ferreteria-chatterbox-mujer', 'chatterbox-mujer'], ['ferreteria-voz1', 'chatterbox-voz1']])
+  GUIONES[nombre] = ferreteria(voz, ...RITMO);
+// La voz 2 habla más pausado.
+GUIONES['ferreteria-voz2'] = ferreteria('chatterbox-voz2', { gancho: 0.2, eliges: 2.9, adapta: 4.95, negocios: 7.75, materiales: 9.25, almacen: 11.35, mostrador: 13.8, caja: 15.95, despacho: 17.3, prueba: 19.35, ayuda: 20.75 }, [2.5, 7.5, 13.5, 19], 24);
 
 function marca(id, si) {
   const n = el(id);

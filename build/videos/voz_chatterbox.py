@@ -27,7 +27,8 @@ FRASES = [
     "Y despacho entrega.",
     "¡Pruébala gratis! Y si quieres, te ayudamos por WhatsApp.",
 ]
-SEMILLAS = {"hombre": [2, 2, 1, 1, 3, 2, 2], "mujer": [1, 2, 1, 1, 2, 2, 1]}
+SEMILLAS = {"hombre": [2, 2, 1, 1, 3, 2, 2], "mujer": [1, 2, 1, 1, 2, 2, 1],
+            "voz1": [3, 2, 1, 1, 1, 1, 2], "voz2": [2, 1, 1, 5, 1, 1, 1]}
 BRILLO = ("highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,"
           "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=0.95:level=0")
 

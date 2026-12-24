@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const FPS = 30, AQUI = __dirname, MEDIA = path.join(AQUI, '..', '..', 'media');
-const TODOS = ['general', 'belleza', 'ropa', 'colmado', 'ferreteria', 'ferreteria-mujer', 'ferreteria-chatterbox-hombre', 'ferreteria-chatterbox-mujer'];
+const TODOS = ['general', 'belleza', 'ropa', 'colmado', 'ferreteria', 'ferreteria-mujer', 'ferreteria-chatterbox-hombre', 'ferreteria-chatterbox-mujer', 'ferreteria-voz1', 'ferreteria-voz2'];
 
 async function abrir(nav, video) {
   const p = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
