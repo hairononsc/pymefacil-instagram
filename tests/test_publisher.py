@@ -55,5 +55,57 @@ r = run("--post", "prueba-historia", "--force")
 media_posts = [b for m, e, b in fake_graph.LOG if m == "POST" and e == "media"]
 check(r.returncode == 0 and len(media_posts) == 1 and media_posts[0].get("media_type") == "STORIES" and "caption" not in media_posts[0],
       "historia = 1 contenedor STORIES sin texto")
+
+# ---------------- Facebook
+fb_posts = lambda ep: [b for m, e, b in fake_graph.LOG if m == "POST" and e == ep]
+r = run("--dry-run"); check("faltan" not in r.stdout and "sin FB_PAGE_ID" in r.stdout, "sin credenciales de Facebook lo avisa en dry-run")
+hace1h = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+cal["posts"] += [
+    {"id": "fb-imagen", "status": "approved", "type": "image", "publish_at": hace1h, "platforms": ["instagram", "facebook"],
+     "media": cal["posts"][2]["media"], "caption": "Tip del día. Link en la bio.\n\n#PymeFácil", "alt_text": "texto alternativo"},
+    {"id": "fb-carrusel", "status": "approved", "type": "carousel", "publish_at": hace1h, "platforms": ["instagram", "facebook"],
+     "media": cal["posts"][0]["media"][:3], "caption": "Carrusel. Link en la bio.", "alt_text": ["a", "b", "c"]},
+    {"id": "fb-historia", "status": "approved", "type": "story", "publish_at": hace1h, "platforms": ["instagram", "facebook"],
+     "media": cal["posts"][2]["media"]},
+    {"id": "fb-solo-mosaico", "status": "approved", "type": "image", "publish_at": hace1h, "platforms": ["facebook"],
+     "media": ["media/mosaico-oferta-completo.jpg"], "caption": "Oferta completa"},
+]
+(tmp / "cal.json").write_text(json.dumps(cal)); fake_graph.LOG.clear()
+r = run("--post", "fb-imagen", "--force"); st = json.loads((tmp / "state.json").read_text())
+check(r.returncode == 0 and "fb-imagen" in st["published"] and "fb-imagen" not in st["facebook"],
+      "sin credenciales de Facebook publica solo en Instagram")
+r = run("--post", "fb-imagen", "--force"); check("faltan FB_PAGE_ID" in r.stdout, "y avisa que Facebook queda pendiente")
+r = run("--post", "fb-solo-mosaico", "--force"); check(r.returncode == 0 and "fb-solo-mosaico" not in json.loads((tmp / "state.json").read_text())["facebook"],
+      "pieza solo-Facebook no hace nada sin credenciales")
+env.update(FB_PAGE_ID="1000000000000", FB_PAGE_TOKEN="TOKEN_PAGINA")
+r = run("--verify"); check("Página «PymeFácil»" in r.stdout and "@pymefacil.test" in r.stdout, "verify revisa Instagram y la Página de Facebook")
+fake_graph.LOG.clear()
+r = run("--post", "fb-imagen", "--force"); st = json.loads((tmp / "state.json").read_text())
+ph = fb_posts("photos")
+check(r.returncode == 0 and st["facebook"]["fb-imagen"]["permalink"].startswith("https://www.facebook.com/")
+      and len(ph) == 1 and ph[0]["published"] == "true" and not fb_posts("media"),
+      "imagen ya en Instagram: solo sube a Facebook, como foto publicada")
+check("Link en la bio" not in ph[0]["caption"] and "Escríbenos por mensaje" in ph[0]["caption"] and "#PymeFácil" in ph[0]["caption"],
+      "en Facebook cambia 'Link en la bio' y conserva los hashtags")
+check(ph[0].get("alt_text_custom") == "texto alternativo", "envía el texto alternativo a Facebook")
+fake_graph.LOG.clear()
+r = run("--post", "fb-carrusel", "--force"); st = json.loads((tmp / "state.json").read_text())
+ph, feed = fb_posts("photos"), fb_posts("feed")
+check(r.returncode == 0 and "fb-carrusel" in st["published"] and "fb-carrusel" in st["facebook"], "carrusel sale en las dos redes")
+check(len(ph) == 3 and all(b["published"] == "false" for b in ph) and len(feed) == 1
+      and sum(k.startswith("attached_media") for k in feed[0]) == 3, "en Facebook: 3 fotos sin publicar + 1 publicación con las 3")
+fake_graph.LOG.clear()
+r = run("--post", "fb-historia", "--force"); st = json.loads((tmp / "state.json").read_text())
+check(r.returncode == 0 and len(fb_posts("photo_stories")) == 1 and "fb-historia" in st["facebook"], "historia también va a Facebook (photo_stories)")
+fake_graph.LOG.clear()
+r = run("--post", "fb-solo-mosaico", "--force"); st = json.loads((tmp / "state.json").read_text())
+check(r.returncode == 0 and "fb-solo-mosaico" in st["facebook"] and "fb-solo-mosaico" not in st["published"] and not fb_posts("media"),
+      "pieza solo-Facebook (mosaico completo) no toca Instagram")
+fake_graph.LOG.clear()
+r = run("--post", "2026-11-24-stock-bajo", "--force", "--platform", "facebook")
+check(r.returncode == 0 and len(fb_posts("photos")) == 1 and not fb_posts("media"), "--platform facebook publica una pieza vieja solo en Facebook (prueba manual)")
+r = run(); check("Nada que publicar" in r.stdout and r.returncode == 0, "nada se duplica en ninguna red")
+env["FB_PAGE_TOKEN"] = "MAL"; r = run("--verify"); check(r.returncode != 0 and "token venció" in r.stderr, "token de Página malo da error claro")
+env["FB_PAGE_TOKEN"] = "TOKEN_PAGINA"
 env["IG_ACCESS_TOKEN"] = "MAL"; r = run("--verify"); check("token venció" in r.stderr or r.returncode != 0, "token malo da error claro")
 print("\nTodo bien.")

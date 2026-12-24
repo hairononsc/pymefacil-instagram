@@ -1,9 +1,23 @@
-name: Publicar en Instagram
+name: Publicar en Instagram y Facebook
 
 on:
   schedule:
     - cron: "7 * * * *"      # cada hora, al minuto 7; publica solo lo que ya toca según calendar.json
   workflow_dispatch:          # también se puede lanzar a mano desde la pestaña Actions
+    inputs:
+      post:
+        description: "Opcional: id de una pieza de calendar.json para publicarla ya"
+        required: false
+        default: ""
+      platform:
+        description: "Opcional: publicar solo en esta red"
+        type: choice
+        options: ["", "instagram", "facebook"]
+        default: ""
+      verify:
+        description: "Solo comprobar las cuentas (no publica nada)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write             # para guardar state.json (qué ya se publicó)
@@ -26,7 +40,17 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
-        run: python3 publisher/publish.py
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IN_POST: ${{ inputs.post }}
+          IN_PLATFORM: ${{ inputs.platform }}
+          IN_VERIFY: ${{ inputs.verify }}
+        run: |
+          args=()
+          if [ "$IN_VERIFY" = "true" ]; then args+=(--verify); fi
+          if [ -n "$IN_POST" ]; then args+=(--post "$IN_POST" --force); fi
+          if [ -n "$IN_PLATFORM" ]; then args+=(--platform "$IN_PLATFORM"); fi
+          python3 publisher/publish.py "${args[@]}"
       - name: Guardar el estado
         if: always()
         run: |
@@ -34,6 +58,6 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add state.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore: estado de publicaciones de Instagram"
+            git commit -m "chore: estado de publicaciones (Instagram y Facebook)"
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push
           fi
