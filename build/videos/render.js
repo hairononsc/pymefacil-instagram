@@ -5,7 +5,8 @@ const { spawn, execFileSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const FPS = 30, AQUI = __dirname, MEDIA = path.join(AQUI, '..', '..', 'media');
-const TODOS = ['general', 'belleza', 'ropa', 'colmado', 'ferreteria', 'ferreteria-mujer', 'ferreteria-chatterbox-hombre', 'ferreteria-chatterbox-mujer', 'ferreteria-voz1', 'ferreteria-voz2'];
+const TODOS = ['general', 'belleza', 'ropa', 'colmado', 'ferreteria', 'ferreteria-mujer', 'ferreteria-chatterbox-hombre', 'ferreteria-chatterbox-mujer', 'ferreteria-voz1', 'ferreteria-voz2',
+  ...['comida', 'ropa', 'talleres', 'celulares', 'colmado', 'belleza', 'repuestos', 'mayorista'].map((n) => `serie-${n}`)];
 
 async function abrir(nav, video) {
   const p = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -20,7 +21,7 @@ async function producir(nav, video) {
   const n = Math.round((await p.evaluate(() => DURACION)) * FPS);
   const wav = `/tmp/musica-${video}.wav`;
   execFileSync('python3', [path.join(AQUI, 'musica.py'), await p.evaluate(() => sonidos()), wav]);
-  const salida = path.join(MEDIA, `video-${video}.mp4`);
+  const salida = path.join(MEDIA, video.startsWith('serie-') ? `${video.replace('serie', 'reel')}.mp4` : `video-${video}.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-i', wav,
     '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',

@@ -80,6 +80,12 @@ BOMBO, TOM, PALO = tambor(130, 50, 0.3), tambor(260, 190, 0.2, 0.25), tambor(520
 RASPA_L, RASPA_C = raspa(0.13, 22), raspa(0.05, 70)
 
 PULSO = 0.5
+# Semicorcheas de cada ritmo: bombo, golpes graves (tom) y golpes secos (palo).
+BOMBOS, TOMES, PALOS = {
+    "merengue": ((0, 4, 8, 12), (7, 14, 15), (3, 6, 11)),
+    "dembow": ((0, 4, 8, 12), (), (3, 6, 11, 14)),
+    "bachata": ((0, 8), (12, 13), (2, 4, 6, 10, 14)),
+}[ev.get("ritmo", "merengue")]
 ACORDES = [(48, [64, 67, 72]), (45, [64, 69, 72]), (41, [65, 69, 72]), (43, [65, 67, 71])]  # C, Am, F, G
 MELODIA = [0, None, 1, 2, None, 1, 2, None, 0, None, 2, 1, None, 2, 1, None]  # en corcheas, dos compases
 
@@ -100,16 +106,16 @@ for c in range(compases):
         if t < entra and k % 4:
             continue
         pon(RASPA_L if k % 4 == 0 else RASPA_C, t, 0.16 if k % 4 == 0 else 0.10 if k % 2 == 0 else 0.06, 0.35)
-    for k in range(4):
-        t = t0 + k * PULSO
+    for k in BOMBOS:
+        t = t0 + k * PULSO / 4
         if t >= fin:
             break
         pon(BOMBO, t, 0.55 if t >= entra else 0.3)
     if t0 + 2 > entra:
-        for k in (3, 6, 7, 11, 14, 15):   # tambora
+        for k in sorted(TOMES + PALOS):   # tambora, caja o bongó
             t = t0 + k * PULSO / 4
             if entra <= t < fin:
-                pon(TOM if k in (7, 14, 15) else PALO, t, 0.2, -0.3, 0.15)
+                pon(TOM if k in TOMES else PALO, t, 0.2, -0.3, 0.15)
     for k, m in ((0, raiz - 12), (1.5, raiz - 12), (2, raiz - 5), (3.5, raiz - 5)):
         if t0 + k * PULSO < fin:
             pon(bajo(m), t0 + k * PULSO, 0.34)

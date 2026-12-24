@@ -41,7 +41,7 @@ const toque = (x, y, t) => `<div class="toque" style="left:${x}px;top:${y}px" da
 /** El toldo que baja y tapa el cambio de escena. */
 function toldo() {
   let s = '';
-  for (let i = 0; i < 8; i++) s += `<path d="M${i * 135} 0h135v2060a67.5 67.5 0 0 1-135 0z" fill="${i % 2 ? '#fff' : '#1e40af'}"/>`;
+  for (let i = 0; i < 8; i++) s += `<path d="M${i * 135} 0h135v2060a67.5 67.5 0 0 1-135 0z" fill="${i % 2 ? '#fff' : guion.toldo || '#1e40af'}"/>`;
   return `<svg id="toldo" viewBox="0 0 1080 2140">${s}</svg>`;
 }
 
@@ -81,5 +81,5 @@ function ver(t) {
 /** Lo que tiene que sonar y cuándo: cortes, toques y avisos de "listo". */
 function sonidos() {
   const de = (fx) => animados.filter((x) => x.a && x.a.fx === fx).map((x) => x.a.t);
-  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [], voz: guion.voz || [] });
+  return JSON.stringify({ dura: DURACION, cortes: guion.cortes, paginas: de('pagina'), toques: de('toque').map((t) => t + 0.25), listo: guion.listo || [], voz: guion.voz || [], ritmo: guion.ritmo || 'merengue' });
 }
