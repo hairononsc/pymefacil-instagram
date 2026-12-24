@@ -306,8 +306,9 @@ GUIONES.ferreteria = {
   },
 };
 
-// El mismo reel con voz de mujer.
-GUIONES['ferreteria-mujer'] = { ...GUIONES.ferreteria, voz: GUIONES.ferreteria.voz.map(([n, t]) => [n.replace('ferreteria', 'ferreteria-mujer'), t]) };
+// El mismo reel con otras voces: solo cambian los .wav.
+for (const [nombre, pre] of [['ferreteria-mujer', 'ferreteria-mujer'], ['ferreteria-chatterbox-hombre', 'chatterbox-hombre'], ['ferreteria-chatterbox-mujer', 'chatterbox-mujer']])
+  GUIONES[nombre] = { ...GUIONES.ferreteria, voz: GUIONES.ferreteria.voz.map(([n, t]) => [n.replace('ferreteria', pre), t]) };
 
 function marca(id, si) {
   const n = el(id);
