@@ -48,9 +48,9 @@
     },
     {
       "id": "2026-11-28-primera-venta",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
-      "publish_at": "2026-11-28T12:00:00-04:00",
+      "publish_at": "2026-12-24T13:59:00-04:00",
       "media": [
         "media/carrusel-primera-venta-01.jpg",
         "media/carrusel-primera-venta-02.jpg",
@@ -71,9 +71,9 @@
     },
     {
       "id": "2026-12-01-tres-numeros",
-      "status": "draft",
+      "status": "approved",
       "type": "image",
-      "publish_at": "2026-12-01T12:00:00-04:00",
+      "publish_at": "2026-12-24T14:00:00-04:00",
       "media": [
         "media/post-tres-numeros.jpg"
       ],
@@ -82,9 +82,9 @@
     },
     {
       "id": "2026-12-03-tu-pyme",
-      "status": "draft",
+      "status": "approved",
       "type": "carousel",
-      "publish_at": "2026-12-03T12:00:00-04:00",
+      "publish_at": "2026-12-24T14:01:00-04:00",
       "media": [
         "media/carrusel-tu-pyme-01.jpg",
         "media/carrusel-tu-pyme-02.jpg",
