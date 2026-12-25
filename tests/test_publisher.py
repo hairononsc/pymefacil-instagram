@@ -66,5 +66,8 @@ r = run("--post", "prueba-reel", "--force")
 media_posts = [b for m, e, b in fake_graph.LOG if m == "POST" and e == "media"]
 check(r.returncode == 0 and len(media_posts) == 1 and media_posts[0].get("media_type") == "REELS" and media_posts[0]["caption"] == "Prueba de reel"
       and media_posts[0]["thumb_offset"] == "1500", "reel = 1 contenedor REELS con texto y portada")
+fake_graph.LOG.clear(); antes = (tmp / "state.json").read_text()
+r = run("--probar", "prueba-reel")
+check(r.returncode == 0 and not any(e == "media_publish" for _, e, _ in fake_graph.LOG) and (tmp / "state.json").read_text() == antes, "--probar procesa la pieza sin publicarla")
 env["IG_ACCESS_TOKEN"] = "MAL"; r = run("--verify"); check("token venció" in r.stderr or r.returncode != 0, "token malo da error claro")
 print("\nTodo bien.")

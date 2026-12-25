@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "7 * * * *"      # cada hora, al minuto 7; publica solo lo que ya toca según calendar.json
   workflow_dispatch:          # también se puede lanzar a mano desde la pestaña Actions
+    inputs:
+      probar:
+        description: "ID de una pieza: Instagram la descarga y la procesa, pero no se publica"
+        required: false
 
 permissions:
   contents: write             # para guardar state.json (qué ya se publicó)
@@ -26,7 +30,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
-        run: python3 publisher/publish.py
+          PROBAR: ${{ inputs.probar }}
+        run: |
+          if [ -n "$PROBAR" ]; then python3 publisher/publish.py --probar "$PROBAR"; else python3 publisher/publish.py; fi
       - name: Guardar el estado
         if: always()
         run: |

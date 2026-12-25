@@ -379,7 +379,7 @@
     },
     {
       "id": "2026-12-26-reel-colmado",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2026-12-26T12:00:00-04:00",
       "media": [
@@ -390,7 +390,7 @@
     },
     {
       "id": "2026-12-27-reel-belleza",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2026-12-27T12:00:00-04:00",
       "media": [
@@ -401,7 +401,7 @@
     },
     {
       "id": "2026-12-28-reel-ropa",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2026-12-28T12:00:00-04:00",
       "media": [
@@ -412,7 +412,7 @@
     },
     {
       "id": "2026-12-29-reel-comida",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2026-12-29T12:00:00-04:00",
       "media": [
@@ -423,7 +423,7 @@
     },
     {
       "id": "2026-12-30-reel-celulares",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2026-12-30T12:00:00-04:00",
       "media": [
@@ -434,7 +434,7 @@
     },
     {
       "id": "2027-01-02-reel-repuestos",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2027-01-02T12:00:00-04:00",
       "media": [
@@ -445,7 +445,7 @@
     },
     {
       "id": "2027-01-03-reel-talleres",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2027-01-03T12:00:00-04:00",
       "media": [
@@ -456,7 +456,7 @@
     },
     {
       "id": "2027-01-04-reel-mayorista",
-      "status": "draft",
+      "status": "approved",
       "type": "reel",
       "publish_at": "2027-01-04T12:00:00-04:00",
       "media": [

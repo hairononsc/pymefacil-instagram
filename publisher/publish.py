@@ -15,6 +15,7 @@ Uso:
   python3 publisher/publish.py --verify            # comprueba el token y la cuenta
   python3 publisher/publish.py --dry-run           # valida y muestra qué se publicaría
   python3 publisher/publish.py                     # publica lo que toque (máx. 1 por corrida)
+  python3 publisher/publish.py --probar ID         # Instagram descarga y procesa la pieza, sin publicarla
   python3 publisher/publish.py --post ID --force   # publica una pieza concreta ahora (debe estar 'approved')
 """
 from __future__ import annotations
@@ -259,6 +260,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="valida y muestra, sin llamar a Meta")
     ap.add_argument("--verify", action="store_true", help="comprueba token y cuenta")
     ap.add_argument("--post", help="id de una publicación concreta")
+    ap.add_argument("--probar", metavar="ID", help="sube la pieza a Meta y espera a que la procese, sin publicarla")
     ap.add_argument("--force", action="store_true", help="con --post: publica aunque no sea su hora")
     ap.add_argument("--max", type=int, default=1, help="máximo de publicaciones por corrida (por defecto 1)")
     ap.add_argument("--late-hours", type=float, default=48, help="no publica piezas con más retraso que esto")
@@ -313,6 +315,19 @@ def main() -> int:
     if a.verify:
         acc = g.account()
         print(f"Conectado como @{acc.get('username')} ({acc.get('name', '')}) id={g.user_id}")
+        return 0
+    if a.probar:
+        pieza = next((p for p in posts if p["id"] == a.probar), None)
+        errs = validate(pieza) if pieza else [f"No existe la publicación {a.probar}"]
+        if errs:
+            print("\n".join(errs), file=sys.stderr)
+            return 1
+        try:
+            build_container(g, pieza)
+        except PublishError as e:
+            print(f"[{a.probar}] ERROR: {e}", file=sys.stderr)
+            return 1
+        print(f"[{a.probar}] Instagram la procesó bien. No se publicó nada.")
         return 0
     if not queue:
         print("Nada que publicar por ahora.")
