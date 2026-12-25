@@ -19,7 +19,7 @@ class H(BaseHTTPRequestHandler):
         if u.path.startswith("/media/"):
             f = ROOT / urllib.parse.unquote(u.path[1:])
             if not f.exists(): return self._send(404, {})
-            d = f.read_bytes(); self.send_response(200); self.send_header("Content-Type", "image/jpeg")
+            d = f.read_bytes(); self.send_response(200); self.send_header("Content-Type", "video/mp4" if f.suffix == ".mp4" else "image/jpeg")
             self.send_header("Content-Length", str(len(d))); self.end_headers(); return self.wfile.write(d)
         if self.headers.get("Authorization") != "Bearer TOKEN_PRUEBA":
             return self._send(401, {"error": {"code": 190, "message": "token inválido"}})
@@ -44,6 +44,11 @@ class H(BaseHTTPRequestHandler):
                     r = urllib.request.urlopen(body["image_url"]); assert r.headers["Content-Type"] == "image/jpeg"
                 except Exception as e:
                     return self._send(400, {"error": {"code": 9004, "message": f"no se pudo descargar {body['image_url']}: {e}"}})
+            if "video_url" in body:
+                try:
+                    r = urllib.request.urlopen(body["video_url"]); assert r.headers["Content-Type"] == "video/mp4"
+                except Exception as e:
+                    return self._send(400, {"error": {"code": 9004, "message": f"no se pudo descargar {body['video_url']}: {e}"}})
             COUNT[0] += 1; return self._send(200, {"id": f"C{COUNT[0]}"})
         if ep == "media_publish":
             if FAIL_PUBLISH_ONCE["on"]:

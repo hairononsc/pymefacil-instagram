@@ -15,6 +15,7 @@ Uso:
   python3 publisher/publish.py --verify            # comprueba el token y la cuenta
   python3 publisher/publish.py --dry-run           # valida y muestra qué se publicaría
   python3 publisher/publish.py                     # publica lo que toque (máx. 1 por corrida)
+  python3 publisher/publish.py --probar ID         # Instagram descarga y procesa la pieza, sin publicarla
   python3 publisher/publish.py --post ID --force   # publica una pieza concreta ahora (debe estar 'approved')
 """
 from __future__ import annotations
@@ -37,6 +38,7 @@ STATE = Path(os.environ.get("STATE_FILE", ROOT / "state.json"))
 CAPTION_MAX = 2200      # límite de Instagram
 HASHTAGS_MAX = 30       # límite de Instagram
 IMAGE_MAX_BYTES = 8 * 1024 * 1024
+VIDEO_MAX_BYTES = 95 * 1024 * 1024  # GitHub no acepta archivos de más de 100 MB
 CAROUSEL_MIN, CAROUSEL_MAX = 2, 10
 CONTAINER_TTL = timedelta(hours=20)  # los contenedores de Meta expiran a las 24 h
 TRANSIENT_CODES = {1, 2, 4, 17, 32, 341, 613}  # errores de Meta que valen la pena reintentar
@@ -78,10 +80,10 @@ def validate(post: dict) -> list[str]:
     kind = post.get("type")
     media = post.get("media") or []
     caption = post.get("caption", "")
-    if kind not in ("image", "carousel", "story"):
-        errs.append(f"{pid}: type debe ser 'image', 'carousel' o 'story'")
-    if kind in ("image", "story") and len(media) != 1:
-        errs.append(f"{pid}: {'una historia' if kind == 'story' else 'una imagen'} necesita exactamente 1 archivo en media")
+    if kind not in ("image", "carousel", "story", "reel"):
+        errs.append(f"{pid}: type debe ser 'image', 'carousel', 'story' o 'reel'")
+    if kind in ("image", "story", "reel") and len(media) != 1:
+        errs.append(f"{pid}: {({'story': 'una historia', 'reel': 'un reel'}.get(kind, 'una imagen'))} necesita exactamente 1 archivo en media")
     if kind == "carousel" and not (CAROUSEL_MIN <= len(media) <= CAROUSEL_MAX):
         errs.append(f"{pid}: un carrusel necesita entre {CAROUSEL_MIN} y {CAROUSEL_MAX} imágenes")
     if len(caption) > CAPTION_MAX:
@@ -101,6 +103,13 @@ def validate(post: dict) -> list[str]:
         f = ROOT / rel
         if not f.exists():
             errs.append(f"{pid}: no existe {rel}")
+            continue
+        if kind == "reel":
+            if f.stat().st_size > VIDEO_MAX_BYTES:
+                errs.append(f"{pid}: {rel} pesa más de 95 MB")
+            with f.open("rb") as fh:
+                if f.suffix.lower() != ".mp4" or fh.read(8)[4:] != b"ftyp":
+                    errs.append(f"{pid}: {rel} debe ser un video MP4")
             continue
         if f.stat().st_size > IMAGE_MAX_BYTES:
             errs.append(f"{pid}: {rel} pesa más de 8 MB")
@@ -202,6 +211,11 @@ def build_container(g: Graph, post: dict) -> str:
     alt = post.get("alt_text")
     if post["type"] == "story":  # las historias no llevan texto ni alt_text en la API; stickers y enlaces se ponen a mano
         cid = g.container(image_url=media_url(post["media"][0]), media_type="STORIES")
+    elif post["type"] == "reel":  # portada_ms: fotograma que sale de portada en la cuadrícula
+        cid = g.container(media_type="REELS", video_url=media_url(post["media"][0]), caption=post["caption"],
+                          share_to_feed="true", thumb_offset=post.get("portada_ms", 1000))
+        g.wait_finished(cid, timeout=600)  # Meta tarda más en procesar un video
+        return cid
     elif post["type"] == "image":
         params = {"image_url": media_url(post["media"][0]), "caption": post["caption"]}
         if isinstance(alt, str) and alt:
@@ -246,6 +260,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="valida y muestra, sin llamar a Meta")
     ap.add_argument("--verify", action="store_true", help="comprueba token y cuenta")
     ap.add_argument("--post", help="id de una publicación concreta")
+    ap.add_argument("--probar", metavar="ID", help="sube la pieza a Meta y espera a que la procese, sin publicarla")
     ap.add_argument("--force", action="store_true", help="con --post: publica aunque no sea su hora")
     ap.add_argument("--max", type=int, default=1, help="máximo de publicaciones por corrida (por defecto 1)")
     ap.add_argument("--late-hours", type=float, default=48, help="no publica piezas con más retraso que esto")
@@ -300,6 +315,19 @@ def main() -> int:
     if a.verify:
         acc = g.account()
         print(f"Conectado como @{acc.get('username')} ({acc.get('name', '')}) id={g.user_id}")
+        return 0
+    if a.probar:
+        pieza = next((p for p in posts if p["id"] == a.probar), None)
+        errs = validate(pieza) if pieza else [f"No existe la publicación {a.probar}"]
+        if errs:
+            print("\n".join(errs), file=sys.stderr)
+            return 1
+        try:
+            build_container(g, pieza)
+        except PublishError as e:
+            print(f"[{a.probar}] ERROR: {e}", file=sys.stderr)
+            return 1
+        print(f"[{a.probar}] Instagram la procesó bien. No se publicó nada.")
         return 0
     if not queue:
         print("Nada que publicar por ahora.")

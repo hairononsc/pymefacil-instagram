@@ -376,6 +376,105 @@
       ],
       "alt_text": "5 % al mes es 60 % al año: RD$ 30,000 de interés por RD$ 50,000. Sin abonar, debes RD$ 89,793 a los 12 meses.",
       "_nota": "Historia: la API no publica texto ni stickers. Si quieres enlace al post o encuesta, agrégalo a mano desde la app."
+    },
+    {
+      "id": "2026-12-26-reel-colmado",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2026-12-26T12:00:00-04:00",
+      "media": [
+        "media/reel-colmado.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«Anótame eso, que te pago el sábado» 📒\n\nPymeFácil te lo hace fácil. Con PymeFácil anotas lo que te deben en segundos y le recuerdas a cada quien por WhatsApp, sin pena.\n\nColmados, drinks, minimarkets y bodegas: elige cómo quieres vender y la app se adapta a tu negocio.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\nVender a crédito está disponible desde el plan Starter.\n\n#ColmadosRD #ColmadoDominicano #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2026-12-27-reel-belleza",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2026-12-27T12:00:00-04:00",
+      "media": [
+        "media/reel-belleza.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«¿Tienes un espacio para mí hoy?» 💅\n\nPymeFácil te lo hace fácil. Tus clientas reservan en línea, a la hora que esté libre. Y tú sabes la comisión de cada quien.\n\nSalones, barberías, uñas y spas: elige cómo quieres atender y la app se adapta a tu negocio.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\nLas comisiones están disponibles desde el plan Starter.\n\n#SalonesRD #BarberiasRD #UñasRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2026-12-28-reel-ropa",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2026-12-28T12:00:00-04:00",
+      "media": [
+        "media/reel-ropa.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«Apártame eso, que te abono el viernes» 👗\n\nPymeFácil te lo hace fácil. Te piden desde tu catálogo por WhatsApp, y cada apartado lleva sus abonos en orden.\n\nRopa, zapatos, carteras y accesorios: elige cómo quieres vender y la app se adapta a tu negocio.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#BoutiqueRD #RopaRD #TiendaOnlineRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2026-12-29-reel-comida",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2026-12-29T12:00:00-04:00",
+      "media": [
+        "media/reel-comida.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "¿Cuánto le ganas de verdad a cada plato? 🍲\n\nPymeFácil te lo hace fácil. Pones tu receta, y PymeFácil te dice cuánto te cuesta. Cobras rápido, y sabes lo que te queda.\n\nPara frituras, cafeterías, reposterías y comedores.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#ComidaDominicana #ReposteriaRD #CafeteriasRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2026-12-30-reel-celulares",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2026-12-30T12:00:00-04:00",
+      "media": [
+        "media/reel-celulares.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«¿Tienes cargador para este?» 📱\n\nPymeFácil te lo hace fácil. Escaneas, cobras, y el recibo se va por WhatsApp. El inventario baja solo.\n\nCelulares, accesorios, computadoras y reparación: elige cómo quieres vender y la app se adapta a tu negocio.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#CelularesRD #AccesoriosRD #TecnologiaRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2027-01-02-reel-repuestos",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2027-01-02T12:00:00-04:00",
+      "media": [
+        "media/reel-repuestos.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«¿Tendrás la pieza para mi motor?» 🏍️\n\nPymeFácil te lo hace fácil. Escribes el código y sale la pieza, el precio y cuántas quedan. Y le pides a tu suplidor antes de que se acabe.\n\nRepuestos de motores y carros, gomas y lubricentros: elige cómo quieres vender.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#RepuestosRD #MotoresRD #LubricentroRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2027-01-03-reel-talleres",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2027-01-03T12:00:00-04:00",
+      "media": [
+        "media/reel-talleres.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«¿Y en cuánto me sale ese trabajo?» 🛠️\n\nPymeFácil te lo hace fácil. Mandas la cotización por WhatsApp. Te la aprueban, la facturas con un toque, y cobras.\n\nTalleres, ebanisterías, imprentas y lavanderías: elige cómo quieres trabajar.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#TalleresRD #EbanisteriaRD #ImprentaRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2027-01-04-reel-mayorista",
+      "status": "approved",
+      "type": "reel",
+      "publish_at": "2027-01-04T12:00:00-04:00",
+      "media": [
+        "media/reel-mayorista.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "«¿Y por caja, a cómo me sale?» 📦\n\nPymeFácil te lo hace fácil. El precio por mayor sale solo, según el cliente. Y tus vendedores cobran en la calle, desde su celular.\n\nDistribuidoras, almacenes y suplidores: elige cómo quieres vender.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\nEl precio por mayor está disponible desde el plan Starter.\n\n#MayoristasRD #DistribuidoraRD #NegociosRD #PymeFácil"
+    },
+    {
+      "id": "2027-01-19-reel-ferreteria",
+      "status": "draft",
+      "type": "reel",
+      "publish_at": "2027-01-19T12:00:00-04:00",
+      "media": [
+        "media/video-ferreteria-voz1.mp4"
+      ],
+      "portada_ms": 1500,
+      "caption": "PymeFácil te lo hace fácil: elige cómo quieres vender y la app se adapta a tu forma de trabajar. 🔩\n\n¿Tienes una ferretería, vendes materiales de construcción o manejas un almacén grande? El mostrador arma el pedido, la caja cobra y despacho entrega.\n\nPruébala gratis en pymefacil.com.do o en Google Play. Y si quieres, te ayudamos por WhatsApp.\n\n#FerreteríasRD #MaterialesDeConstrucción #NegociosRD #PymeFácil"
     }
   ]
 }
