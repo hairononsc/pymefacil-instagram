@@ -32,7 +32,13 @@ jobs:
           MEDIA_BASE_URL: ${{ secrets.MEDIA_BASE_URL }}
           PROBAR: ${{ inputs.probar }}
         run: |
-          if [ -n "$PROBAR" ]; then python3 publisher/publish.py --probar "$PROBAR"; else python3 publisher/publish.py; fi
+          if [ -n "$PROBAR" ]; then
+            # la prueba usa los archivos de este mismo commit, aunque todavía no estén en main
+            export MEDIA_BASE_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
+            python3 publisher/publish.py --probar "$PROBAR"
+          else
+            python3 publisher/publish.py
+          fi
       - name: Guardar el estado
         if: always()
         run: |
